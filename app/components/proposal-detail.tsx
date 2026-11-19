@@ -55,7 +55,7 @@ export function ProposalDetail({
             {t("p2p.owner")}: <PersonName person={asset.owner} />
           </p>
         )}
-        {moderator && asset.status === "APPROVED" && (
+        {moderator && (
           <ButtonLink
             to={`/admin/assets/${asset.id}`}
             variant="quiet"

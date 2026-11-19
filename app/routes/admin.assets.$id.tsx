@@ -62,7 +62,8 @@ async function loadAsset(id: string) {
     },
   });
   if (!asset) throw new Response("Not found", { status: 404 });
-  if (asset.ownerId && asset.status !== "APPROVED") throw redirect(`/admin/proposals/${id}`);
+  // Gli oggetti dei soci si gestiscono qui in ogni stato (bozza, in revisione,
+  // pubblicato): lo stato non cambia, la revisione resta su /admin/proposals.
   return asset;
 }
 
@@ -198,6 +199,8 @@ export async function action({ request, params }: Route.ActionArgs) {
 
     // I file prima della riga: cancellata quella, gli indirizzi delle foto
     // non si sanno più e resterebbero due file orfani sul disco per sempre.
+    // Avviso al socio prima della cancellazione: dopo non si saprebbe a chi.
+    if (asset.ownerId) await notifyAssetAdminChanged(asset.id, admin.id, "delete");
     for (const photo of asset.photos) {
       await deleteAssetPhotoFiles(photo.url, photo.thumbUrl);
     }
