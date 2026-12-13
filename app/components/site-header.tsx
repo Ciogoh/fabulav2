@@ -1,5 +1,5 @@
 /**
- * L'intestazione: il nome, i collegamenti, il selettore di lingua.
+ * L'intestazione: il nome, i collegamenti, le impostazioni.
  *
  * Volutamente scarna. Chi arriva deve trovarsi davanti il catalogo, non una
  * barra di navigazione da studiare.
@@ -47,7 +47,7 @@ import { displayNameOf } from "~/lib/person";
 import { Logo } from "~/components/logo";
 import type { Person } from "~/lib/person";
 import { SKINS, type Skin } from "~/lib/skin";
-import { THEMES, type Theme } from "~/lib/theme";
+import type { Theme } from "~/lib/theme";
 
 export type HeaderUser = Person & {
   email: string;
@@ -117,11 +117,8 @@ export function SiteHeader({
   skin,
 }: {
   user: HeaderUser | null;
-  /** Per disegnare l'icona giusta e sapere dove va il prossimo tocco. Il
-   * cambio vero resta un modulo verso `/theme`, come sempre — vedi
-   * `ThemeCycleButton`. */
+  /** Le scelte attive, per segnarle nel menu — vedi `SettingsMenu`. */
   theme: Theme;
-  /** Per il selettore in barra, per chiunque — vedi `SkinMenu`. */
   skin: Skin;
 }) {
   const t = useT();
@@ -186,9 +183,6 @@ export function SiteHeader({
         </nav>
 
         <div className="ml-auto flex flex-wrap items-center gap-2 sm:gap-3">
-          <ThemeCycleButton theme={theme} />
-          <SkinMenu skin={skin} />
-          <LanguageMenu />
           {user && (
             <span className="hidden sm:block">
               <ButtonLink to="/presta" variant="secondary" size="md" className="!px-3 sm:!px-4">
@@ -205,6 +199,7 @@ export function SiteHeader({
               {t("nav.signIn")}
             </ButtonLink>
           )}
+          <SettingsMenu theme={theme} skin={skin} />
         </div>
       </div>
     </header>
@@ -212,8 +207,7 @@ export function SiteHeader({
 }
 
 /**
- * Apertura/chiusura condivisa fra i due menu dell'intestazione (lingua e
- * profilo): hover solo da mouse vero, Escape, click fuori, fuoco che esce
+ * Apertura/chiusura condivisa fra i menu dell'intestazione: hover solo da mouse vero, Escape, click fuori, fuoco che esce
  * col Tab chiude. Estratta da qui perché prima viveva solo dentro
  * `ProfileMenu` — vedi lì il perché di ogni pezzo, non ripetuto due volte.
  */
@@ -260,128 +254,23 @@ function useDisclosure() {
 const ITEM =
   "flex min-h-11 w-full items-center rounded-sm px-3 text-left text-sm text-muted hover:bg-sunk hover:text-ink";
 
-/** Il ciclo del tema: solo due stati, quindi un giro è anche un interruttore. */
-const NEXT_THEME: Record<Theme, Theme> = {
-  light: "dark",
-  dark: "light",
-};
-
-const THEME_LABEL_KEY: Record<Theme, "nav.themeLight" | "nav.themeDark"> = {
-  light: "nav.themeLight",
-  dark: "nav.themeDark",
-};
-
 /**
- * Il tema, in cima, come un pulsante che cicla.
+ * Tema, pelle e lingua dietro un'icona sola: sono scelte che si fanno una
+ * volta, e tre controlli sempre in vista affollavano la barra, soprattutto
+ * sul telefono. Ci sono per tutti, anche senza account.
  *
- * Non un menu: un tocco solo che gira `light → dark → light`, come i
- * selettori di tema di un editor di codice. Chi preferisce vedere i nomi per
- * esteso li trova nella sezione «Aspetto» di `/account`, che resta invariata.
+ * Il pannello resta aperto dopo una scelta, così se ne possono cambiare due o
+ * tre di fila e il risultato si vede subito. Si chiude con Esc, premendo fuori
+ * o uscendo col Tab.
  *
- * **C'era anche «automatico»**, tolto su richiesta esplicita: due stati
- * bastano, e il pulsante mostra sempre dove si sta andando invece di un terzo
- * stato che dipende da cosa dice il sistema operativo in quel momento.
- *
- * Un modulo e un pulsante solo, come `LanguageMenu` e `routes/theme.tsx`:
- * funziona anche senza JavaScript, e la scelta che sta viaggiando si accende
- * subito da `fetcher.formData`, senza aspettare il giro dal server.
+ * **L'icona è l'ultima a destra**, dopo «Entra» o il profilo: il pannello si
+ * allinea al suo bordo destro, e da lì sta nello schermo anche sul telefono
+ * più stretto.
  */
-function ThemeCycleButton({ theme }: { theme: Theme }) {
-  const t = useT();
-  const location = useLocation();
-  const fetcher = useFetcher();
-  const pending = fetcher.formData?.get("theme");
-  const active = THEMES.find((name) => name === pending) ?? theme;
-  const next = NEXT_THEME[active];
-
-  return (
-    <fetcher.Form method="post" action="/theme">
-      <input
-        type="hidden"
-        name="redirectTo"
-        value={location.pathname + location.search}
-      />
-      <button
-        type="submit"
-        name="theme"
-        value={next}
-        aria-label={t("nav.themeNext", { theme: t(THEME_LABEL_KEY[next]) })}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-muted hover:text-ink"
-      >
-        <ThemeIcon theme={active} />
-      </button>
-    </fetcher.Form>
-  );
-}
-
-/** Sole o luna — lo stesso vocabolario di icona che l'associazione già si
- * aspetta da qualunque altro editor. */
-function ThemeIcon({ theme }: { theme: Theme }) {
-  if (theme === "light") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
-        <circle cx="8" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.5" />
-        <path
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1M12.5 12.5l-1.1-1.1M4.6 4.6 3.5 3.5"
-        />
-      </svg>
-    );
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
-      <path
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-        d="M13.5 9.35A5.75 5.75 0 0 1 6.65 2.5a5.75 5.75 0 1 0 6.85 6.85Z"
-      />
-    </svg>
-  );
-}
-
-/**
- * La lingua, raccolta in un pulsante solo invece di tre sempre in vista.
- *
- * Erano tre `<button>` da 36×36px con 2px fra loro — sotto ai minimi di
- * tocco comuni (44px Apple, 48px Google), e con quel poco spazio un vero
- * rischio di premere quella sbagliata. Comprimerli ha senso perché la
- * scelta **si salva** (cookie e, per chi ha un account, anche sul profilo —
- * vedi `routes/language.tsx`): si tocca quasi solo la prima volta, non serve
- * tenerla sempre visibile in tre pezzi.
- *
- * Stessa disclosure di `ProfileMenu` (`useDisclosure`), stesso
- * `fetcher.Form` di prima per il submit: il browser manda solo il valore del
- * pulsante premuto, quindi la lingua cambia anche senza JavaScript, e la
- * lingua premuta si accende subito senza aspettare il server —
- * `fetcher.formData` contiene già quella che sta viaggiando.
- */
-function LanguageMenu() {
+function SettingsMenu({ theme, skin }: { theme: Theme; skin: Skin }) {
   const t = useT();
   const lang = useLang();
-  const location = useLocation();
-  const fetcher = useFetcher();
-  const pending = fetcher.formData?.get("lang");
-  // Quella che sta viaggiando vince su quella confermata dal server.
-  const active =
-    LANGUAGES.find((code) => (pending ? code === pending : code === lang)) ??
-    lang;
-  const { open, setOpen, wrapRef, triggerRef, openedByHover } =
-    useDisclosure();
-
-  /* Il pannello si chiude quando l'invio è *davvero* partito, non nello
-     stesso click che lo scatena. Chiudere nell'`onClick` del pulsante
-     smonterebbe il bottone — e la form intorno — nello stesso istante in cui
-     il browser deve ancora processare l'invio nativo: su Safari (mobile
-     compreso) questo può far saltare l'invio in silenzio, perché l'elemento
-     che l'ha innescato non esiste già più. `fetcher.state` passa a
-     "submitting" solo dopo che React Router ha già catturato l'invio, quindi
-     a quel punto smontare è sicuro. */
-  useEffect(() => {
-    if (fetcher.state !== "idle") setOpen(false);
-  }, [fetcher.state, setOpen]);
+  const { open, setOpen, wrapRef, triggerRef, openedByHover } = useDisclosure();
 
   return (
     <div
@@ -406,69 +295,118 @@ function LanguageMenu() {
       <button
         ref={triggerRef}
         type="button"
-        aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={t("nav.settings")}
         onClick={() => setOpen((was) => (openedByHover.current ? true : !was))}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-sm px-1.5 text-sm text-muted hover:text-ink aria-expanded:text-ink sm:px-2"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-muted hover:text-ink aria-expanded:text-ink"
       >
-        {/* «EN» è un'abbreviazione: da sola, un lettore di schermo la
-            leggerebbe come una parola. Il nome del controllo viaggia
-            nascosto accanto, ed è quello che viene annunciato. */}
-        <span
-          aria-hidden="true"
-          className="font-mono text-2xs uppercase tracking-widest"
-        >
-          {active}
-        </span>
-        <span className="sr-only">{t("nav.language")}</span>
-        {/* La freccina sparisce sotto ai 640px: uno dei pochi grammi che si
-            potevano togliere quando il selettore pelle si è aggiunto in
-            barra, e l'intestazione tornava a spezzarsi su tre righe invece
-            di due — vedi la nota sopra `<nav>`. */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 12 12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`hidden h-2.5 w-2.5 transition-transform sm:block ${open ? "rotate-180" : ""}`}
-        >
-          <path d="M2.5 4.5 6 8l3.5-3.5" />
-        </svg>
+        <SettingsIcon className="h-5 w-5" />
       </button>
 
       {open && (
         <div className="absolute right-0 top-full z-20 pt-2">
-          <fetcher.Form
-            method="post"
-            action="/language"
-            aria-label={t("nav.language")}
-            className="min-w-36 rounded-sm border border-rule bg-card p-1 shadow-lg"
-          >
-            {/* Torniamo esattamente dove eravamo, filtri di ricerca compresi. */}
-            <input
-              type="hidden"
-              name="redirectTo"
-              value={location.pathname + location.search}
+          <div className="w-64 space-y-3 rounded-sm border border-rule bg-card p-3 shadow-lg">
+            <Preference
+              action="/theme"
+              name="theme"
+              label={t("account.theme")}
+              current={theme}
+              options={[
+                ["light", t("account.themeLight")],
+                ["dark", t("account.themeDark")],
+              ]}
             />
-            {LANGUAGES.map((code) => (
-              <button
-                key={code}
-                type="submit"
-                name="lang"
-                value={code}
-                aria-current={code === active ? "true" : undefined}
-                className={`${ITEM} ${code === active ? "font-medium text-ink" : ""}`}
-              >
-                {LANGUAGE_NAMES[code]}
-              </button>
-            ))}
-          </fetcher.Form>
+            <Preference
+              action="/skin"
+              name="skin"
+              label={t("account.skin")}
+              current={skin}
+              options={SKINS.map((code) => [code, t(SKIN_LABEL_KEY[code])])}
+            />
+            <Preference
+              action="/language"
+              name="lang"
+              label={t("nav.language")}
+              current={lang}
+              options={LANGUAGES.map((code) => [code, LANGUAGE_NAMES[code]])}
+            />
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+const SKIN_LABEL_KEY: Record<Skin, "account.skinClassic" | "account.skinRiso"> = {
+  classic: "account.skinClassic",
+  riso: "account.skinRiso",
+};
+
+/**
+ * Una preferenza del menu: un modulo verso la sua rotta, un pulsante per
+ * scelta. `redirectTo` riporta dov'eravamo, filtri di ricerca compresi, e la
+ * scelta che sta viaggiando si accende subito da `fetcher.formData`.
+ */
+function Preference({
+  action,
+  name,
+  label,
+  current,
+  options,
+}: {
+  action: "/theme" | "/skin" | "/language";
+  name: "theme" | "skin" | "lang";
+  label: string;
+  current: string;
+  options: string[][];
+}) {
+  const location = useLocation();
+  const fetcher = useFetcher();
+  const active = fetcher.formData?.get(name) ?? current;
+
+  return (
+    <fetcher.Form method="post" action={action}>
+      <input
+        type="hidden"
+        name="redirectTo"
+        value={location.pathname + location.search}
+      />
+      <fieldset>
+        <legend className="eyebrow mb-1">{label}</legend>
+        <div className="flex gap-1">
+          {options.map(([value, text]) => (
+            <button
+              key={value}
+              type="submit"
+              name={name}
+              value={value}
+              aria-current={value === active ? "true" : undefined}
+              className="min-h-11 flex-1 rounded-sm border border-rule px-1 text-sm text-muted hover:text-ink aria-[current=true]:border-ink aria-[current=true]:bg-sunk aria-[current=true]:font-medium aria-[current=true]:text-ink"
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+    </fetcher.Form>
+  );
+}
+
+function SettingsIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
   );
 }
 
@@ -502,125 +440,6 @@ function LanguageMenu() {
  * si appoggia sopra. Intrappolare il fuoco qui significherebbe non poter più
  * uscire col Tab.
  */
-const SKIN_LABEL_KEY: Record<Skin, "account.skinClassic" | "account.skinRiso"> = {
-  classic: "account.skinClassic",
-  riso: "account.skinRiso",
-};
-
-/**
- * Classico o Riso, in barra per chiunque — anche senza account.
- *
- * Prima stava solo dentro al menu del profilo: chi non aveva fatto accesso
- * non aveva modo di cambiarla, mentre il tema (`ThemeCycleButton`, qui
- * accanto) è sempre stato per tutti. Le due preferenze sono gemelle — stesso
- * cookie di dispositivo, stessa `routes/skin.tsx` — e non c'era ragione per
- * cui una fosse pubblica e l'altra no. La stessa scelta resta anche nella
- * sezione «Aspetto» di `/account`, per chi ci arriva cercandola da lì.
- *
- * Stessa fattura di `LanguageMenu` — disclosure, `fetcher.Form` verso
- * `/skin`, `redirectTo` per tornare dov'eravamo — perché con due sole voci
- * un elenco a tendina si legge più chiaramente di un ciclo a un tocco come
- * quello del tema.
- */
-function SkinMenu({ skin }: { skin: Skin }) {
-  const t = useT();
-  const location = useLocation();
-  const fetcher = useFetcher();
-  const pending = fetcher.formData?.get("skin");
-  const active = SKINS.find((name) => name === pending) ?? skin;
-  const { open, setOpen, wrapRef, triggerRef, openedByHover } = useDisclosure();
-
-  useEffect(() => {
-    if (fetcher.state !== "idle") setOpen(false);
-  }, [fetcher.state, setOpen]);
-
-  return (
-    <div
-      ref={wrapRef}
-      className="relative"
-      onPointerEnter={(event) => {
-        if (event.pointerType !== "mouse") return;
-        openedByHover.current = true;
-        setOpen(true);
-      }}
-      onPointerLeave={(event) => {
-        if (event.pointerType !== "mouse") return;
-        openedByHover.current = false;
-        setOpen(false);
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setOpen(false);
-        }
-      }}
-    >
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => setOpen((was) => (openedByHover.current ? true : !was))}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-sm px-1.5 text-sm text-muted hover:text-ink aria-expanded:text-ink sm:px-2"
-      >
-        <SkinGlyph className="h-4 w-4" />
-        <span className="sr-only">{t("account.skin")}</span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 12 12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`hidden h-2.5 w-2.5 transition-transform sm:block ${open ? "rotate-180" : ""}`}
-        >
-          <path d="M2.5 4.5 6 8l3.5-3.5" />
-        </svg>
-      </button>
-
-      {open && (
-        <div className="absolute right-0 top-full z-20 pt-2">
-          <fetcher.Form
-            method="post"
-            action="/skin"
-            aria-label={t("account.skin")}
-            className="min-w-36 rounded-sm border border-rule bg-card p-1 shadow-lg"
-          >
-            <input
-              type="hidden"
-              name="redirectTo"
-              value={location.pathname + location.search}
-            />
-            {SKINS.map((name) => (
-              <button
-                key={name}
-                type="submit"
-                name="skin"
-                value={name}
-                aria-current={name === active ? "true" : undefined}
-                className={`${ITEM} ${name === active ? "font-medium text-ink" : ""}`}
-              >
-                {t(SKIN_LABEL_KEY[name])}
-              </button>
-            ))}
-          </fetcher.Form>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Due quadrati sovrapposti — «più di un aspetto solo», senza dover
- * disegnare un pennello o una tavolozza in 16px. */
-function SkinGlyph({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className={className}>
-      <rect x="2.5" y="2.5" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="currentColor" />
-    </svg>
-  );
-}
-
 function ProfileMenu({ user }: { user: HeaderUser }) {
   const t = useT();
   const navigate = useNavigate();

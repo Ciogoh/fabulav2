@@ -14,6 +14,12 @@ la prova su iPhone e Android veri di quello che la 0.7.0 ha aggiunto.
 
 ---
 
+## 0.14.1 — 13 dicembre 2026
+
+**Tema, stile e lingua stanno dietro un'icona sola.** Erano tre controlli
+sempre in vista per scelte che si fanno una volta, e sul telefono affollavano
+la barra. Ora un'icona impostazioni, a destra, apre un menu con le tre scelte.
+
 ## 0.14.0 — 13 dicembre 2026
 
 **C'è una pagina Info, e il piè di pagina è più pulito.** La riga dei crediti,

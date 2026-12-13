@@ -213,10 +213,8 @@ verificato dal vivo, non solo compilato:**
 - **QR, scanner e consegna diretta** — vedi il capitolo *Il QR e la consegna
   diretta*.
 - **Una seconda pelle, scelta dall'utente**: `classic` (di serie) e `riso`,
-  dal menu del profilo o da «Aspetto» in `/account` — vedi *Le pelli* nel
-  capitolo *Aspetto*. Il tema chiaro/scuro è anche diventato un pulsante che
-  cicla in cima, accanto alla lingua, invece del solo menu a tendina di
-  `/account`.
+  dal menu impostazioni in cima o da «Aspetto» in `/account` — vedi *Le pelli*
+  nel capitolo *Aspetto*. Tema, pelle e lingua stanno insieme in quel menu.
 
 **Manca**, in ordine di priorità:
 
@@ -788,7 +786,7 @@ Oltre al tema c'è una seconda preferenza, gemella nel meccanismo:
 `classic` come assenza di attributo. `classic` è quello di sempre; `riso` è
 il primo stile alternativo, ispirato al mockup «Magenta protagonista»
 (VG5000 + Departure Mono, bordi da 2px, intestazione e piè di pagina a
-fascia). Si sceglie dal menu del profilo (`SkinMenuSection` in
+fascia). Si sceglie dal menu impostazioni (`SettingsMenu` in
 `site-header.tsx`) o da «Aspetto» in `/account`, esattamente come il tema.
 
 **React non sa mai quale pelle è attiva.** Colori, caratteri, spessore dei
@@ -909,7 +907,7 @@ app/
     state-badge.tsx        i quattro stati, mai solo colore
     admin-badge.tsx        l'etichetta ADMIN, ovunque serva
     person.tsx             <PersonName> e <Avatar>
-    site-header.tsx        intestazione, menu profilo, cambio lingua, tema e pelle
+    site-header.tsx        intestazione, menu profilo, menu impostazioni
     site-footer.tsx        il piè di pagina: collegamenti e versione
     partners.tsx           i marchi dei partner, pagina iniziale e /info
     cart-bar.tsx           il carrello e il foglio della richiesta

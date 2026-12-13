@@ -391,7 +391,7 @@ function AppearanceSettings({ theme }: { theme: Theme }) {
  *
  * Gemella di `AppearanceSettings` in tutto: stesso schema (`fetcher.Form`
  * verso `/skin`, si salva da sé, `redirectTo` per tornare dov'eravamo), e la
- * stessa scelta compare anche nel menu del profilo (`SkinMenuSection` in
+ * stessa scelta compare anche nel menu impostazioni (`SettingsMenu` in
  * `site-header.tsx`) per chi la vuole a un tocco invece che qui.
  */
 function SkinSettings({ skin }: { skin: Skin }) {

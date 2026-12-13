@@ -594,9 +594,7 @@ const en = {
   /* Le due etichette del pulsante che cicla il tema in cima — corte apposta,
      per entrare in un `aria-label` come "Switch theme: Dark". Le voci di
      `/account` restano frasi per esteso. */
-  "nav.themeNext": "Switch theme: {theme}",
-  "nav.themeLight": "Light",
-  "nav.themeDark": "Dark",
+  "nav.settings": "Settings",
 
   "inbox.heading": "What needs you",
   "inbox.showAll": "Everything",
@@ -1242,9 +1240,7 @@ const it: Dictionary = {
     "{pending} da approvare, {unread} non letti, {overdue} in ritardo",
   "nav.myRequestsUnread": "Nuova risposta",
 
-  "nav.themeNext": "Cambia tema: {theme}",
-  "nav.themeLight": "Chiaro",
-  "nav.themeDark": "Scuro",
+  "nav.settings": "Impostazioni",
 
   "inbox.heading": "Cosa aspetta te",
   "inbox.showAll": "Tutto",
@@ -1889,9 +1885,7 @@ const de: Dictionary = {
     "{pending} zu genehmigen, {unread} ungelesen, {overdue} überfällig",
   "nav.myRequestsUnread": "Neue Antwort",
 
-  "nav.themeNext": "Design wechseln: {theme}",
-  "nav.themeLight": "Hell",
-  "nav.themeDark": "Dunkel",
+  "nav.settings": "Einstellungen",
 
   "inbox.heading": "Was auf dich wartet",
   "inbox.showAll": "Alles",
