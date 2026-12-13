@@ -28,6 +28,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Form,
+  Link,
   useFetcher,
   useLocation,
   useNavigation,
@@ -45,6 +46,7 @@ import {
   type Person,
 } from "~/lib/person";
 import { useT } from "~/i18n/use-t";
+import { LEGAL_CONTACT_EMAIL } from "~/lib/legal";
 import { PageShell, PageTitle } from "~/components/page";
 import { Button, buttonClass } from "~/components/button";
 import { Select } from "~/components/select";
@@ -305,6 +307,17 @@ export default function Account({ loaderData, actionData }: Route.ComponentProps
           {t("account.email")}: <span className="text-ink">{email}</span>
           <br />
           <span className="text-xs">{t("account.emailHint")}</span>
+        </p>
+        <p className="mt-3 text-xs text-muted">
+          {t("account.legalNotePrefix")}{" "}
+          <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="underline hover:text-ink">
+            {LEGAL_CONTACT_EMAIL}
+          </a>{" "}
+          ({t("account.legalNoteSee")}{" "}
+          <Link to="/privacy" className="underline hover:text-ink">
+            {t("legal.nav.privacy")}
+          </Link>
+          ).
         </p>
       </PageShell>
     </main>

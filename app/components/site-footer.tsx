@@ -29,7 +29,9 @@
  * quarto elemento della stessa frase, e a destra resta solo la build.
  */
 
+import { Link } from "react-router";
 import { useT } from "~/i18n/use-t";
+import { LEGAL_CONTACT_EMAIL } from "~/lib/legal";
 import { BUILD_NUMBER } from "~/lib/version";
 
 export function SiteFooter() {
@@ -72,7 +74,26 @@ export function SiteFooter() {
           </a>
           {t("footer.creditSuffix")}
         </p>
-        <span>v.{BUILD_NUMBER}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <nav aria-label={t("legal.navLabel")} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Link to="/privacy" className="underline transition-colors hover:text-ink">
+              {t("legal.nav.privacy")}
+            </Link>
+            <Link to="/cookies" className="underline transition-colors hover:text-ink">
+              {t("legal.nav.cookies")}
+            </Link>
+            <Link to="/terms" className="underline transition-colors hover:text-ink">
+              {t("legal.nav.terms")}
+            </Link>
+            <Link to="/legal" className="underline transition-colors hover:text-ink">
+              {t("legal.nav.legal")}
+            </Link>
+            <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="underline transition-colors hover:text-ink">
+              {LEGAL_CONTACT_EMAIL}
+            </a>
+          </nav>
+          <span>v.{BUILD_NUMBER}</span>
+        </div>
       </div>
     </footer>
   );

@@ -475,9 +475,12 @@ testo per soli lettori di schermo. Se ne scrivi uno a mano, fai lo stesso.
 
 **La foto del profilo può venire da fuori.** Chi entra con Google ha in
 `image` un indirizzo `lh3.googleusercontent.com`, non un percorso nostro:
-`isUploadedAvatar` è la guardia da usare prima di toccare il disco, e
-`<Avatar>` mette `referrerPolicy="no-referrer"` per non dire a Google da
-quale pagina di Fabula la si sta guardando.
+`isUploadedAvatar` è la guardia da usare prima di toccare il disco.
+**`<Avatar>` quella foto non la carica affatto** (`isDisplayableAvatar`:
+solo `/uploads/` o `data:image/`), e mostra le iniziali: caricarla manderebbe
+a Google l'IP di chiunque guardi la pagina, cioè la richiesta a terzi che la
+Cookie Policy (`lib/legal.ts`) dichiara di non fare. Chi vuole la foto la
+carica da `/account`.
 
 ### 7. Un pulsante solo, un guscio solo
 

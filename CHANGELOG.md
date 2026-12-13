@@ -14,6 +14,28 @@ la prova su iPhone e Android veri di quello che la 0.7.0 ha aggiunto.
 
 ---
 
+## 0.13.0 — 13 dicembre 2026
+
+**Le pagine legali ci sono, in tre lingue.** Privacy Policy, Cookie Policy,
+Termini e Regolamento, Note legali: `/privacy`, `/cookies`, `/terms`,
+`/legal`, con il contenuto in un posto solo (`lib/legal.ts`). Sono collegate
+dal piè di pagina, dalla schermata di accesso, dal modulo di Presta e dal
+profilo. Termini e Note legali sono ancora **bozze**, e lo dicono: vanno
+rilette da MaMa prima di valere come regolamento.
+
+**Nessuna richiesta a terzi solo per guardare una pagina.** Era la condizione
+perché la Cookie Policy potesse dire, senza mentire, che non serve un banner
+di consenso. Due cose la violavano:
+
+- i caratteri arrivavano da Google Fonts, cioè l'IP di ogni visitatore andava
+  a Google al primo caricamento. Ora IBM Plex Sans, IBM Plex Mono e Spectral
+  stanno in `app/fonts/`, firmati da Vite e serviti da `/assets/*`;
+- la foto profilo di chi entra con Google si caricava da
+  `lh3.googleusercontent.com`, quindi ogni pagina con quell'avatar mandava a
+  Google l'IP di chi la guardava. `isDisplayableAvatar` mostra solo foto
+  nostre o in linea; per le altre si vedono le iniziali, finché la persona
+  non carica una foto da `/account`.
+
 ## 0.12.1 — 18 ottobre 2026
 
 **L'email universitaria aiuta a riconoscere la comunità unibz.** La schermata

@@ -7,7 +7,13 @@
  * volta**: sparsa per sei rotte, la prossima schermata la dimenticherebbe.
  */
 
-import { displayNameOf, fullNameOf, hasSeparateFullName, type Person } from "~/lib/person";
+import {
+  displayNameOf,
+  fullNameOf,
+  hasSeparateFullName,
+  isDisplayableAvatar,
+  type Person,
+} from "~/lib/person";
 import { initialsOf } from "~/lib/initials";
 
 /**
@@ -110,16 +116,16 @@ export function Avatar({
   // cambia niente.
   const shape = `${SIZES[size]} shrink-0 rounded-full object-cover align-middle`;
 
-  if (person.image) {
+  // Le foto esterne (Google) non si caricano: vedi `isDisplayableAvatar`.
+  if (isDisplayableAvatar(person.image)) {
     return (
       <img
-        src={person.image}
+        src={person.image!}
         alt={alt ?? ""}
         aria-hidden={alt ? undefined : true}
         className={`${shape} border border-rule bg-sunk`}
-        // Chi entra con Google si porta una foto ospitata da loro: senza
-        // questa riga il browser manderebbe a Google l'indirizzo della pagina
-        // di Fabula da cui l'immagine viene caricata.
+        // Rete di sicurezza: se un giorno passasse un indirizzo esterno, il
+        // browser almeno non dice da quale pagina di Fabula arriva.
         referrerPolicy="no-referrer"
       />
     );

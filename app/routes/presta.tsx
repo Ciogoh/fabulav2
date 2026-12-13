@@ -1,5 +1,5 @@
 /** La proposta nasce come bozza recuperabile; l'invio non equivale alla pubblicazione. */
-import { Form, redirect, useNavigation } from "react-router";
+import { Form, Link, redirect, useNavigation } from "react-router";
 import type { Route } from "./+types/presta";
 import { PageShell, PageTitle } from "~/components/page";
 import { Button, ButtonLink } from "~/components/button";
@@ -103,6 +103,17 @@ export default function Presta({
               {t("p2p.submit")}
             </Button>
           </div>
+          <p className="text-xs leading-relaxed text-muted">
+            {t("p2p.legalNotePrefix")}{" "}
+            <Link to="/terms" className="underline hover:text-ink">
+              {t("legal.nav.terms")}
+            </Link>{" "}
+            {t("p2p.legalNoteAnd")}{" "}
+            <Link to="/privacy" className="underline hover:text-ink">
+              {t("legal.nav.privacy")}
+            </Link>
+            {t("p2p.legalNoteSuffix")}
+          </p>
         </Form>
       </PageShell>
     </main>

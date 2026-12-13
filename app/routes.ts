@@ -10,6 +10,10 @@ export default [
   route("cal/:token.ics", "routes/cal.$token[.]ics.tsx"),
   route("signin", "routes/signin.tsx"),
   route("welcome", "routes/welcome.tsx"),
+  route("privacy", "routes/privacy.tsx"),
+  route("cookies", "routes/cookies.tsx"),
+  route("terms", "routes/terms.tsx"),
+  route("legal", "routes/legal.tsx"),
   route("language", "routes/language.tsx"),
   // Chiaro, scuro o automatico. Cookie e basta: è una preferenza del
   // dispositivo, non della persona — vedi `lib/theme.ts`.

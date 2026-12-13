@@ -68,6 +68,20 @@ export function isUploadedAvatar(image: string | null | undefined): boolean {
   return Boolean(image?.startsWith("/uploads/"));
 }
 
+/**
+ * La foto si può mostrare senza chiedere niente a terzi?
+ *
+ * Sì se è nostra (`/uploads/`) o se è già dentro alla colonna come dato in
+ * linea (`data:image/…`, il caso di Microsoft). **No se è un indirizzo
+ * esterno** — la foto Google su `lh3.googleusercontent.com`: caricarla farebbe
+ * arrivare a Google l'IP di chiunque guardi una pagina con quell'avatar, cioè
+ * una richiesta a terzi che la Cookie Policy dichiara di non fare. Al suo posto
+ * si vedono le iniziali, finché la persona non carica una foto da `/account`.
+ */
+export function isDisplayableAvatar(image: string | null | undefined): boolean {
+  return isUploadedAvatar(image) || Boolean(image?.startsWith("data:image/"));
+}
+
 /* ------------------------------------------------ nomi che arrivano da fuori */
 
 /**

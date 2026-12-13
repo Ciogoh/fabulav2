@@ -666,6 +666,20 @@ const en = {
   "account.installIosHow": "Share \u2192 Add to Home Screen.",
   "account.installDismiss": "Not now",
   "account.installButton": "Install",
+  "legal.navLabel": "Legal information",
+  "legal.nav.privacy": "Privacy Policy",
+  "legal.nav.cookies": "Cookie Policy",
+  "legal.nav.terms": "Terms & Rules (Draft)",
+  "legal.nav.legal": "Legal Notice",
+  "legal.draftBadge": "Draft",
+  "signin.legalPrefix": "By signing in or creating an account you acknowledge our",
+  "signin.legalAnd": "and",
+  "signin.legalSuffix": ".",
+  "p2p.legalNotePrefix": "Submitting an item confirms you may lend it and acknowledge the",
+  "p2p.legalNoteAnd": "and",
+  "p2p.legalNoteSuffix": ".",
+  "account.legalNotePrefix": "To request account deletion or a copy of your data, contact",
+  "account.legalNoteSee": "see",
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -1304,6 +1318,20 @@ const it: Dictionary = {
   "account.installIosHow": "Condividi \u2192 Aggiungi alla schermata Home.",
   "account.installDismiss": "Non adesso",
   "account.installButton": "Installa",
+  "legal.navLabel": "Informazioni legali",
+  "legal.nav.privacy": "Privacy Policy",
+  "legal.nav.cookies": "Cookie Policy",
+  "legal.nav.terms": "Termini e Regolamento (Bozza)",
+  "legal.nav.legal": "Note Legali",
+  "legal.draftBadge": "Bozza",
+  "signin.legalPrefix": "Accedendo o creando un account dichiari di aver preso visione di",
+  "signin.legalAnd": "e",
+  "signin.legalSuffix": ".",
+  "p2p.legalNotePrefix": "Proponendo un oggetto dichiari di poterne disporre e di aver letto",
+  "p2p.legalNoteAnd": "e",
+  "p2p.legalNoteSuffix": ".",
+  "account.legalNotePrefix": "Per chiedere la cancellazione dell'account o copia dei tuoi dati scrivi a",
+  "account.legalNoteSee": "vedi",
 };
 
 const de: Dictionary = {
@@ -1939,6 +1967,20 @@ const de: Dictionary = {
   "account.installIosHow": "Teilen \u2192 Zum Home-Bildschirm.",
   "account.installDismiss": "Jetzt nicht",
   "account.installButton": "Installieren",
+  "legal.navLabel": "Rechtliche Hinweise",
+  "legal.nav.privacy": "Datenschutz",
+  "legal.nav.cookies": "Cookie-Richtlinie",
+  "legal.nav.terms": "Nutzungsregeln (Entwurf)",
+  "legal.nav.legal": "Impressum",
+  "legal.draftBadge": "Entwurf",
+  "signin.legalPrefix": "Mit der Anmeldung oder Kontoerstellung nimmst du unsere",
+  "signin.legalAnd": "und",
+  "signin.legalSuffix": "zur Kenntnis.",
+  "p2p.legalNotePrefix": "Mit dem Einstellen eines Gegenstands bestätigst du die Verfügungsbefugnis und kennst",
+  "p2p.legalNoteAnd": "und",
+  "p2p.legalNoteSuffix": ".",
+  "account.legalNotePrefix": "Zur Kontolöschung oder Datenauskunft schreibe an",
+  "account.legalNoteSee": "siehe",
 };
 
 export const dictionaries: Record<Lang, Dictionary> = { en, it, de };

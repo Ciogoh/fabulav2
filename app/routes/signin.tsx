@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import type { Route } from "./+types/signin";
 import { PageShell } from "~/components/page";
 import { PasswordField } from "~/components/password-field";
@@ -366,6 +366,22 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
             {error}
           </p>
         )}
+
+        <p className="mt-8 border-t border-rule pt-4 text-xs leading-relaxed text-muted">
+          {t("signin.legalPrefix")}{" "}
+          <Link to="/privacy" className="underline hover:text-ink">
+            {t("legal.nav.privacy")}
+          </Link>
+          ,{" "}
+          <Link to="/cookies" className="underline hover:text-ink">
+            {t("legal.nav.cookies")}
+          </Link>{" "}
+          {t("signin.legalAnd")}{" "}
+          <Link to="/terms" className="underline hover:text-ink">
+            {t("legal.nav.terms")}
+          </Link>
+          {t("signin.legalSuffix")}
+        </p>
       </PageShell>
     </main>
   );

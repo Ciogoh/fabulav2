@@ -6,6 +6,7 @@ import {
   fullNameOf,
   givenNameLast,
   hasSeparateFullName,
+  isDisplayableAvatar,
   isUploadedAvatar,
   splitName,
 } from "~/lib/person";
@@ -119,5 +120,22 @@ describe("isUploadedAvatar", () => {
   it("falso quando manca", () => {
     expect(isUploadedAvatar(null)).toBe(false);
     expect(isUploadedAvatar(undefined)).toBe(false);
+  });
+});
+
+describe("isDisplayableAvatar", () => {
+  it("vero per una foto nostra o in linea (Microsoft)", () => {
+    expect(isDisplayableAvatar("/uploads/abc123.jpg")).toBe(true);
+    expect(isDisplayableAvatar("data:image/jpeg;base64,AAAA")).toBe(true);
+  });
+
+  it("falso per un indirizzo esterno: non si chiede niente a Google", () => {
+    expect(isDisplayableAvatar("https://lh3.googleusercontent.com/a/foo")).toBe(false);
+    expect(isDisplayableAvatar("data:text/html,<script>")).toBe(false);
+  });
+
+  it("falso quando manca", () => {
+    expect(isDisplayableAvatar(null)).toBe(false);
+    expect(isDisplayableAvatar(undefined)).toBe(false);
   });
 });
