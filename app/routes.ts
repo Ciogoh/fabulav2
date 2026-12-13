@@ -14,6 +14,7 @@ export default [
   route("cookies", "routes/cookies.tsx"),
   route("terms", "routes/terms.tsx"),
   route("legal", "routes/legal.tsx"),
+  route("info", "routes/info.tsx"),
   route("language", "routes/language.tsx"),
   // Chiaro, scuro o automatico. Cookie e basta: è una preferenza del
   // dispositivo, non della persona — vedi `lib/theme.ts`.

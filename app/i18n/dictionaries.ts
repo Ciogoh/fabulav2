@@ -146,11 +146,9 @@ const en = {
   "landing.subtitle": "The catalogue of tools and equipment of Fabula. Browse available items and borrow what you need for your projects.",
   "landing.goToCatalogue": "Go to catalogue",
 
-  "footer.creditPrefix": "Fabula is a project by the FABULA COLLECTIVE:",
-  "footer.mama": "récupérathèque di unibz MaMa ♡ Material Matters",
-  "footer.bitz": "BITZ FabLab",
-  "footer.creditSuffix": ", Dario Vedova, Lorenzo Del Forno, Aurora Zampedri and Gioele Maines",
-  "footer.instagram": "Instagram (MaMa)",
+  "info.title": "Info",
+  "info.creditPrefix": "Fabula is a project by the FABULA COLLECTIVE:",
+  "info.instagram": "Instagram (MaMa)",
 
   "nav.catalogue": "Catalogue",
   "nav.myRequests": "My requests",
@@ -810,11 +808,9 @@ const it: Dictionary = {
   "landing.subtitle": "Il catalogo degli strumenti e delle attrezzature di Fabula. Sfoglia gli oggetti disponibili, prenota ciò che ti serve per i tuoi progetti.",
   "landing.goToCatalogue": "Vai al catalogo",
 
-  "footer.creditPrefix": "Fabula è un progetto del FABULA COLLECTIVE, composto da",
-  "footer.mama": "récupérathèque di unibz MaMa ♡ Material Matters",
-  "footer.bitz": "BITZ FabLab",
-  "footer.creditSuffix": ", Dario Vedova, Lorenzo Del Forno, Aurora Zampedri e Gioele Maines",
-  "footer.instagram": "Instagram (MaMa)",
+  "info.title": "Info",
+  "info.creditPrefix": "Fabula è un progetto del FABULA COLLECTIVE, composto da",
+  "info.instagram": "Instagram (MaMa)",
 
   "nav.catalogue": "Catalogo",
   "nav.myRequests": "Le mie richieste",
@@ -1459,11 +1455,9 @@ const de: Dictionary = {
   "landing.subtitle": "Der Katalog der Werkzeuge und Ausrüstung von Fabula. Durchstöbere verfügbare Gegenstände und leih dir aus, was du für deine Projekte brauchst.",
   "landing.goToCatalogue": "Zum Katalog",
 
-  "footer.creditPrefix": "Fabula ist ein Projekt des FABULA COLLECTIVE:",
-  "footer.mama": "récupérathèque di unibz MaMa ♡ Material Matters",
-  "footer.bitz": "BITZ FabLab",
-  "footer.creditSuffix": ", Dario Vedova, Lorenzo Del Forno, Aurora Zampedri und Gioele Maines",
-  "footer.instagram": "Instagram (MaMa)",
+  "info.title": "Info",
+  "info.creditPrefix": "Fabula ist ein Projekt des FABULA COLLECTIVE:",
+  "info.instagram": "Instagram (MaMa)",
 
   "nav.catalogue": "Katalog",
   "nav.myRequests": "Meine Anfragen",

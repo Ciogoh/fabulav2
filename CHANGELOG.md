@@ -14,6 +14,13 @@ la prova su iPhone e Android veri di quello che la 0.7.0 ha aggiunto.
 
 ---
 
+## 0.14.0 — 13 dicembre 2026
+
+**C'è una pagina Info, e il piè di pagina è più pulito.** La riga dei crediti,
+ripetuta lunga su ogni pagina, ora sta in `/info` insieme ai marchi dei
+partner, raggruppati come nella pagina iniziale. In fondo restano solo i
+collegamenti e il numero di build.
+
 ## 0.13.1 — 13 dicembre 2026
 
 **Il tema scuro è scuro anche nella fascia dei partner.** Restava un blocco

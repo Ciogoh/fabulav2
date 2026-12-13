@@ -869,6 +869,7 @@ app/
     calendar.tsx        la timeline oggetti × giorni, elenco sul telefono
     cal.$token[.]ics.tsx  il feed iCal, uno per persona — il token è la
       credenziale, niente esportazione globale
+    info.tsx            chi c'è dietro Fabula: collettivo, persone, partner
     uploads.tsx         serve le foto caricate, pubblico apposta (vedi Sicurezza)
     h.$code.tsx         l'indirizzo corto stampato sugli adesivi: rimanda alla consegna
 
@@ -909,7 +910,8 @@ app/
     admin-badge.tsx        l'etichetta ADMIN, ovunque serva
     person.tsx             <PersonName> e <Avatar>
     site-header.tsx        intestazione, menu profilo, cambio lingua, tema e pelle
-    site-footer.tsx        il piè di pagina: credito e versione
+    site-footer.tsx        il piè di pagina: collegamenti e versione
+    partners.tsx           i marchi dei partner, pagina iniziale e /info
     cart-bar.tsx           il carrello e il foglio della richiesta
     date-range-fields.tsx  le date, condivise fra foglio e dettaglio
     photo-picker.tsx       le foto: quelle che ci sono e quelle in arrivo
