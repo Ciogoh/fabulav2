@@ -79,19 +79,11 @@
 }
 
 .fabula-hero-spacer { height: 48px; }
-/* I marchi originali restano sul fondo carta, anche nel tema scuro: le
-   scritte scure degli SVG (Inside, Città di Bolzano) devono rimanere
-   leggibili.
-   `color-scheme: light` da solo NON bastava — verificato, sfondo e testo
-   restavano scuri lo stesso in produzione col tema scuro attivo. Il motivo:
-   `--landing-surface`/`--landing-text` sono *variabili* che contengono
-   `light-dark(...)`, e quella funzione, attraversando una catena di
-   variabili ereditate da un antenato con `color-scheme` diverso, non sempre
-   si ricalcola in base al `color-scheme` locale — è un'ambiguità nota di
-   CSS, non affidabile fra motori diversi. Qui sotto niente `light-dark()`:
-   colori fissi, diversi solo per pelle, mai per tema — così questa sezione
-   ha sempre lo stesso aspetto, come le foto del catalogo che già ignorano
-   il tema scuro per lo stesso identico motivo (leggibilità dei marchi). */
+/* Nel tema chiaro la fascia ha colori fissi, diversi solo per pelle: niente
+   `light-dark()`, che attraverso una catena di variabili ereditate non sempre
+   si ricalcolava col `color-scheme` locale (visto in produzione). Nel tema
+   scuro segue il resto della pagina, e i marchi passano alle versioni
+   `-dark.svg`: le scritte scure degli originali lì sparirebbero. */
 .fabula-network {
   --landing-surface: #edeff2;
   --landing-text: #16202e;
@@ -104,6 +96,14 @@
   --landing-text: #2b0016;
   --landing-line: #2b0016;
 }
+:root[data-theme="dark"] .fabula-network {
+  --landing-surface: var(--paper);
+  --landing-text: var(--ink);
+  --landing-line: var(--rule);
+}
+.fabula-network .logo-dark,
+:root[data-theme="dark"] .fabula-network .logo-light { display: none; }
+:root[data-theme="dark"] .fabula-network .logo-dark { display: block; }
 .fabula-partner-lead { display: flex; justify-content: center; margin-top: 40px; }
 .fabula-partner-lead img { display: block; width: auto; height: 56px; }
 .fabula-partner-groups { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--landing-line); display: flex; flex-direction: column; gap: 28px; }

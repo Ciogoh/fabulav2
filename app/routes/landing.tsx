@@ -42,6 +42,17 @@ export async function loader({ request }: Route.LoaderArgs) {
 const steps = ["discover", "request", "return"] as const;
 const questions = ["account", "confirmation", "collection", "storage"] as const;
 
+/** Un marchio con la sua versione per il fondo scuro: quale si vede lo decide
+    il CSS secondo `data-theme`, e quella nascosta non viene nemmeno scaricata. */
+function PartnerLogo({ darkSrc, src, ...img }: { src: string; darkSrc: string; alt: string; width: number; height: number }) {
+  return (
+    <>
+      <img {...img} src={`/icons/loghi/${src}`} loading="lazy" className="logo-light" />
+      <img {...img} src={`/icons/loghi/${darkSrc}`} loading="lazy" className="logo-dark" />
+    </>
+  );
+}
+
 export default function Landing({ loaderData }: Route.ComponentProps) {
   const t = useT();
   const [tutorialOpen, setTutorialOpen] = useState(false);
@@ -126,7 +137,7 @@ export default function Landing({ loaderData }: Route.ComponentProps) {
               fascia — "Organized by", "Promoted by", "Supported by". */}
           <div className="fabula-partner-lead">
             <a href="https://www.generazioni.online/rigenera" target="_blank" rel="noopener noreferrer">
-              <img src="/icons/loghi/rigenera-logo-trasp.png" alt="Rigenera by Generazioni" loading="lazy" width="1005" height="324" />
+              <PartnerLogo src="rigenera-logo-trasp.png" darkSrc="rigenera-logo-dark.svg" alt="Rigenera by Generazioni" width={1005} height={324} />
             </a>
           </div>
 
@@ -134,21 +145,21 @@ export default function Landing({ loaderData }: Route.ComponentProps) {
             <div>
               <p className="eyebrow">{t("landing.partner.organizedBy")}</p>
               <ul className="fabula-partners">
-                <li><img src="/icons/loghi/young-inside.svg" alt="Young Inside" loading="lazy" width="525" height="226" /></li>
-                <li><img src="/icons/loghi/inside.svg" alt="Inside" loading="lazy" width="621" height="390" /></li>
+                <li><PartnerLogo src="young-inside.svg" darkSrc="young-inside-dark.svg" alt="Young Inside" width={525} height={226} /></li>
+                <li><PartnerLogo src="inside.svg" darkSrc="inside-dark.svg" alt="Inside" width={621} height={390} /></li>
               </ul>
             </div>
             <div>
               <p className="eyebrow">{t("landing.partner.promotedBy")}</p>
               <ul className="fabula-partners">
-                <li><img src="/icons/loghi/regione-trentino-alto-adige.svg" alt={t("landing.partner.region")} loading="lazy" width="715" height="268" /></li>
+                <li><PartnerLogo src="regione-trentino-alto-adige.svg" darkSrc="regione-trentino-alto-adige-dark.svg" alt={t("landing.partner.region")} width={715} height={268} /></li>
               </ul>
             </div>
             <div>
               <p className="eyebrow">{t("landing.partner.supportedBy")}</p>
               <ul className="fabula-partners">
-                <li><img src="/icons/loghi/provincia-autonoma-bz.svg" alt={t("landing.partner.province")} loading="lazy" width="835" height="218" /></li>
-                <li><img src="/icons/loghi/citta-di-bolzano.svg" alt={t("landing.partner.city")} loading="lazy" width="640" height="278" /></li>
+                <li><PartnerLogo src="provincia-autonoma-bz.svg" darkSrc="provincia-autonoma-bz-dark.svg" alt={t("landing.partner.province")} width={835} height={218} /></li>
+                <li><PartnerLogo src="citta-di-bolzano.svg" darkSrc="citta-di-bolzano-dark.svg" alt={t("landing.partner.city")} width={640} height={278} /></li>
                 <li><img src="/icons/loghi/sparkasse.svg" alt="Stiftung Fondazione Sparkasse" loading="lazy" width="693" height="283" /></li>
               </ul>
             </div>

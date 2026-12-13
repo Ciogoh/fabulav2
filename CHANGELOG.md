@@ -14,6 +14,14 @@ la prova su iPhone e Android veri di quello che la 0.7.0 ha aggiunto.
 
 ---
 
+## 0.13.1 — 13 dicembre 2026
+
+**Il tema scuro è scuro anche nella fascia dei partner.** Restava un blocco
+chiaro in mezzo alla pagina, perché le scritte nere dei marchi sullo scuro
+sarebbero sparite. Ora ogni marchio ha la sua versione per fondo scuro
+(Sparkasse resta rossa, com'è il timbro ufficiale) e il tema chiaro non cambia.
+La provenienza dei file è in `public/partners/README.md`.
+
 ## 0.13.0 — 13 dicembre 2026
 
 **Le pagine legali ci sono, in tre lingue.** Privacy Policy, Cookie Policy,
