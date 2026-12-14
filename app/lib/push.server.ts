@@ -21,7 +21,7 @@
  * occupato ma non da chi.
  */
 
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { db } from "~/lib/db.server";
 
 export type PushMessage = {
