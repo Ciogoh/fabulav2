@@ -3,3 +3,8 @@ allowBuilds:
   prisma: true
   '@tailwindcss/oxide': true
   esbuild: true
+
+# Avviso Dependabot #38 (ReDoS in `effect`, via @prisma/config che la fissa a
+# 3.20.0). Da togliere quando Prisma richiede da sé >= 3.22.1.
+overrides:
+  effect@<3.22.1: 3.22.1
