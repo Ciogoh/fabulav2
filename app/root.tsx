@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   useRouteLoaderData,
 } from "react-router";
 
@@ -24,6 +25,8 @@ import { PageShell } from "~/components/page";
 import { ButtonLink } from "~/components/button";
 import { versionLabel } from "~/lib/version";
 import { PwaRuntime } from "~/components/pwa";
+import { isIndexable } from "~/lib/seo";
+import { publicOrigin } from "~/lib/origin.server";
 
 export const links: Route.LinksFunction = () => [
   /* Il guscio installabile. Il manifesto dice al browser come si chiama
@@ -69,6 +72,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     theme: getTheme(request),
     // Stessa ragione, stesso schema — vedi `lib/skin.server.ts`.
     skin: getSkin(request),
+    origin: publicOrigin(request),
     user: user && {
       name: user.name,
       firstName: user.firstName,
@@ -129,6 +133,8 @@ const CHROME_COLOR: Record<Skin, { light: string; dark: string }> = {
   riso: { light: "#e00069", dark: "#e00069" },
 };
 
+const OG_LOCALE = { en: "en_GB", it: "it_IT", de: "de_DE" } as const;
+
 export function Layout({ children }: { children: React.ReactNode }) {
   // La lingua vera dell'interfaccia, non "en" fisso: un lettore di schermo
   // legge l'attributo `lang` per scegliere la voce, e leggeva l'italiano con
@@ -142,6 +148,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
      niente più «automatico» — quindi `data-theme` è sempre presente. */
   const theme = data?.theme ?? "light";
   const skin = data?.skin ?? "riso";
+
+  /* Il canonico non porta la query: `?cat=`, `?q=` e `?from=` sono viste della
+     stessa pagina, non pagine diverse. */
+  const { pathname } = useLocation();
+  const canonical = data ? `${data.origin}${pathname}` : undefined;
 
   return (
     <html
@@ -167,6 +178,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Fabula" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+        {!isIndexable(pathname) ? (
+          <meta name="robots" content="noindex" />
+        ) : (
+          canonical && (
+            <>
+              <link rel="canonical" href={canonical} />
+              <meta property="og:url" content={canonical} />
+              <meta property="og:type" content="website" />
+              <meta property="og:site_name" content="Fabula" />
+              <meta property="og:locale" content={OG_LOCALE[data!.lang]} />
+            </>
+          )
+        )}
 
         <Meta />
         <Links />

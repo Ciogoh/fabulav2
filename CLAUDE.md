@@ -1576,6 +1576,10 @@ macchina o dopo il trasferimento su Linux, lo script è identico):
   mano in otto punti fra `asset-fields.tsx`, il catalogo e le date. Prima o poi
   diventa `fieldClass()` accanto a `buttonClass()`: è lo stesso difetto che ha
   fatto nascere la regola 7, solo non ancora costato niente.
+- **SEO: una pagina pubblica nuova va aggiunta a mano** a `lib/seo.ts`
+  (altrimenti nasce `noindex`, di proposito) e a `routes/sitemap[.]xml.tsx`;
+  il suo `meta` usa `seoMeta()` di `i18n/meta.ts`. Il canonico lo mette
+  `root.tsx`, da `APP_URL`, senza query.
 - Verifica sempre nel browser, non solo con `typecheck`: parecchi difetti di
   questo progetto (la lingua che si azzerava alla registrazione, le origini
   rifiutate) passavano indenni il controllo dei tipi.

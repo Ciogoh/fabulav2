@@ -29,7 +29,7 @@ import {
 } from "~/lib/availability.server";
 import { getUser, requireUser } from "~/lib/session.server";
 import { useFormatDay, useLang, useT } from "~/i18n/use-t";
-import { pageTitle } from "~/i18n/meta";
+import { metaText, pageTitle, seoMeta } from "~/i18n/meta";
 import {
   getOrCreateCalendarToken,
   regenerateCalendarToken,
@@ -39,7 +39,10 @@ import {
 const DAYS = 35;
 
 export function meta({ matches }: Route.MetaArgs) {
-  return [{ title: pageTitle(matches, "calendar.heading") }];
+  return seoMeta(matches, {
+    title: pageTitle(matches, "calendar.heading"),
+    description: metaText(matches, "seo.calendar.description"),
+  });
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

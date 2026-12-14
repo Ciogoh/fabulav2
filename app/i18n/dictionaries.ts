@@ -141,7 +141,12 @@ const en = {
   "landing.faq.collection.answer": "Agree on the details with the lender in your request conversation. The lender records the collection and return of each item.",
 
   "app.name": "Fabula",
-  "app.tagline": "What the association owns, and when you can borrow it.",
+  "seo.home.title": "Fabula — borrow tools and equipment in Bolzano",
+  "seo.home.description": "Borrow tools, audio and workshop equipment in Bolzano. Browse the Fabula catalogue by Material Matters, check availability and send a request.",
+  "seo.catalogue.description": "Browse the tools and equipment you can borrow from Fabula in Bolzano, and see what is free today.",
+  "seo.calendar.description": "See when Fabula tools and equipment are free or booked, day by day.",
+  "seo.info.description": "Who is behind Fabula: the collective, the people and the partners sharing equipment in Bolzano.",
+  "seo.item.description": "Borrow {name} from Fabula in Bolzano. Check availability and send a request.",
 
   "landing.subtitle": "The catalogue of tools and equipment of Fabula. Browse available items and borrow what you need for your projects.",
   "landing.goToCatalogue": "Go to catalogue",
@@ -805,7 +810,12 @@ const it: Dictionary = {
   "landing.faq.collection.answer": "Concorda i dettagli con il prestatore nella conversazione della richiesta. Il prestatore registra il ritiro e la restituzione di ogni oggetto.",
 
   "app.name": "Fabula",
-  "app.tagline": "Cosa ha l'associazione, e quando puoi prenderlo in prestito.",
+  "seo.home.title": "Fabula — attrezzatura in prestito a Bolzano",
+  "seo.home.description": "Prendi in prestito strumenti, audio e attrezzatura da laboratorio a Bolzano. Sfoglia il catalogo Fabula di Material Matters e chiedi ciò che ti serve.",
+  "seo.catalogue.description": "Sfoglia strumenti e attrezzature che puoi prendere in prestito da Fabula a Bolzano, e guarda cosa è libero oggi.",
+  "seo.calendar.description": "Guarda giorno per giorno quando gli strumenti di Fabula sono liberi o prenotati.",
+  "seo.info.description": "Chi c'è dietro Fabula: il collettivo, le persone e i partner che condividono attrezzatura a Bolzano.",
+  "seo.item.description": "Prendi in prestito {name} da Fabula a Bolzano. Controlla la disponibilità e invia una richiesta.",
 
   "landing.subtitle": "Il catalogo degli strumenti e delle attrezzature di Fabula. Sfoglia gli oggetti disponibili, prenota ciò che ti serve per i tuoi progetti.",
   "landing.goToCatalogue": "Vai al catalogo",
@@ -1454,7 +1464,12 @@ const de: Dictionary = {
   "landing.faq.collection.answer": "Vereinbare die Details mit der verleihenden Person im Gespräch zur Anfrage. Diese erfasst Abholung und Rückgabe jedes Gegenstands.",
 
   "app.name": "Fabula",
-  "app.tagline": "Was der Verein besitzt, und wann du es ausleihen kannst.",
+  "seo.home.title": "Fabula — Werkzeug und Ausrüstung leihen in Bozen",
+  "seo.home.description": "Werkzeug, Audio- und Werkstattausrüstung in Bozen ausleihen. Im Fabula-Katalog von Material Matters stöbern und eine Anfrage senden.",
+  "seo.catalogue.description": "Werkzeuge und Ausrüstung, die du bei Fabula in Bozen ausleihen kannst, und was heute frei ist.",
+  "seo.calendar.description": "Tag für Tag sehen, wann die Geräte von Fabula frei oder reserviert sind.",
+  "seo.info.description": "Wer hinter Fabula steht: das Kollektiv, die Menschen und die Partner, die in Bozen Ausrüstung teilen.",
+  "seo.item.description": "{name} bei Fabula in Bozen ausleihen. Verfügbarkeit prüfen und eine Anfrage senden.",
 
   "landing.subtitle": "Der Katalog der Werkzeuge und Ausrüstung von Fabula. Durchstöbere verfügbare Gegenstände und leih dir aus, was du für deine Projekte brauchst.",
   "landing.goToCatalogue": "Zum Katalog",

@@ -10,14 +10,38 @@ import type { Route } from "./+types/landing";
 import { ButtonLink } from "~/components/button";
 import { Logo } from "~/components/logo";
 import { Partners } from "~/components/partners";
-import { pageTitle, tagline } from "~/i18n/meta";
+import { metaText, originOf, seoMeta } from "~/i18n/meta";
 import { useT } from "~/i18n/use-t";
 import "~/styles/landing.css";
 
 export function meta({ matches }: Route.MetaArgs) {
+  const origin = originOf(matches);
+  const description = metaText(matches, "seo.home.description");
   return [
-    { title: pageTitle(matches, "app.name") },
-    { name: "description", content: tagline(matches) },
+    ...seoMeta(matches, { title: metaText(matches, "seo.home.title"), description }),
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": `${origin}/#organization`,
+            name: "Fabula",
+            url: `${origin}/`,
+            logo: `${origin}/icons/icon-512.png`,
+            description,
+            address: { "@type": "PostalAddress", addressLocality: "Bolzano", addressCountry: "IT" },
+            parentOrganization: { "@type": "Organization", name: "Material Matters", url: "https://mamabz.com" },
+          },
+          {
+            "@type": "WebSite",
+            name: "Fabula",
+            url: `${origin}/`,
+            publisher: { "@id": `${origin}/#organization` },
+          },
+        ],
+      },
+    },
   ];
 }
 

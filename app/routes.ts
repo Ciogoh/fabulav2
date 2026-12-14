@@ -4,6 +4,7 @@ export default [
   index("routes/landing.tsx"),
   route("catalogue", "routes/catalogue.tsx"),
   route("items/:id", "routes/item.tsx"),
+  route("sitemap.xml", "routes/sitemap[.]xml.tsx"),
   route("calendar", "routes/calendar.tsx"),
   // Niente esportazione iCal globale: solo quella personale, una per persona.
   // Vedi Sicurezza in CLAUDE.md e il capitolo in cima al file di rotta.

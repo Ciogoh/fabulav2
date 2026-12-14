@@ -40,12 +40,6 @@ export function pageTitle(
   return `${translate(lang, key)} · ${translate(lang, "app.name")}`;
 }
 
-/** La riga di descrizione della pagina, per i motori di ricerca e per
- * l'anteprima quando qualcuno incolla il collegamento in chat. */
-export function tagline(matches: readonly MetaMatchLike[]): string {
-  return translate(langOf(matches), "app.tagline");
-}
-
 /** Come `pageTitle`, ma con un testo già pronto (il nome di un oggetto, che
  * non si traduce). */
 export function pageTitleRaw(
@@ -54,3 +48,37 @@ export function pageTitleRaw(
 ): string {
   return `${text} · ${translate(langOf(matches), "app.name")}`;
 }
+
+function originOf(matches: readonly MetaMatchLike[]): string {
+  const root = matches.find((match) => match?.id === "root")?.loaderData;
+  return (root as { origin?: string } | undefined)?.origin ?? "";
+}
+
+/** Traduce una chiave nella lingua della pagina, da usare dentro a `meta`. */
+export function metaText(
+  matches: readonly MetaMatchLike[],
+  key: TranslationKey,
+  params?: Record<string, string | number>
+): string {
+  return translate(langOf(matches), key, params);
+}
+
+/** Titolo, descrizione e anteprima di una pagina pubblica: quello che legge
+ * Google e quello che compare quando il collegamento finisce in una chat.
+ * `image` è un percorso del sito; senza, si usa l'icona. */
+export function seoMeta(
+  matches: readonly MetaMatchLike[],
+  { title, description, image }: { title: string; description: string; image?: string }
+) {
+  const picture = `${originOf(matches)}${image ?? "/icons/icon-512.png"}`;
+  return [
+    { title },
+    { name: "description", content: description },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:image", content: picture },
+    { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+  ];
+}
+
+export { originOf };

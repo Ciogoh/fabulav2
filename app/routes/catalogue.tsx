@@ -42,7 +42,7 @@ import { getUser } from "~/lib/session.server";
 import { useT } from "~/i18n/use-t";
 import { initialsOf } from "~/lib/initials";
 import { PUBLISHED_ASSET, INSTITUTIONAL_ASSET } from "~/lib/asset-publication.server";
-import { pageTitle, tagline } from "~/i18n/meta";
+import { metaText, pageTitle, seoMeta } from "~/i18n/meta";
 import { StateBadge, visualStateOf } from "~/components/state-badge";
 import { PageShell } from "~/components/page";
 import { Select } from "~/components/select";
@@ -51,10 +51,10 @@ import { CartBar } from "~/components/cart-bar";
 import { useCart, type CartEntry } from "~/lib/use-cart";
 
 export function meta({ matches }: Route.MetaArgs) {
-  return [
-    { title: pageTitle(matches, "catalogue.heading") },
-    { name: "description", content: tagline(matches) },
-  ];
+  return seoMeta(matches, {
+    title: pageTitle(matches, "catalogue.heading"),
+    description: metaText(matches, "seo.catalogue.description"),
+  });
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

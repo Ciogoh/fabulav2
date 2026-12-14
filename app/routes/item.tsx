@@ -27,7 +27,7 @@ import { getUser } from "~/lib/session.server";
 import { useFormatDay, useT } from "~/i18n/use-t";
 import { initialsOf } from "~/lib/initials";
 import { PUBLISHED_ASSET } from "~/lib/asset-publication.server";
-import { pageTitle, pageTitleRaw } from "~/i18n/meta";
+import { metaText, originOf, pageTitle, pageTitleRaw, seoMeta } from "~/i18n/meta";
 import { StateBadge } from "~/components/state-badge";
 import { PageShell } from "~/components/page";
 import { Button, ButtonLink } from "~/components/button";
@@ -40,14 +40,41 @@ import { Dialog } from "~/components/dialog";
 const HORIZON_DAYS = 120;
 
 export function meta({ matches, loaderData }: Route.MetaArgs) {
+  // `loaderData` è `undefined` quando il loader ha lanciato un 404, e lì il
+  // titolo resta quello generico.
+  if (!loaderData) return [{ title: pageTitle(matches, "catalogue.heading") }];
+
   // Il nome di un oggetto non si traduce: `pageTitleRaw` gli attacca solo il
-  // nome dell'applicazione. `loaderData` è `undefined` quando il loader ha
-  // lanciato un 404, e lì il titolo resta quello generico.
+  // nome dell'applicazione.
+  const { asset } = loaderData;
+  const origin = originOf(matches);
+  const text = asset.description?.replace(/\s+/g, " ").trim();
+  const description = !text
+    ? metaText(matches, "seo.item.description", { name: asset.name })
+    : text.length > 155
+      ? `${text.slice(0, 154).trimEnd()}…`
+      : text;
+
   return [
+    ...seoMeta(matches, {
+      title: pageTitleRaw(matches, asset.name),
+      description,
+      image: asset.photos[0]?.url,
+    }),
     {
-      title: loaderData
-        ? pageTitleRaw(matches, loaderData.asset.name)
-        : pageTitle(matches, "catalogue.heading"),
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: metaText(matches, "catalogue.heading"),
+            item: `${origin}/catalogue`,
+          },
+          { "@type": "ListItem", position: 2, name: asset.name, item: `${origin}/items/${asset.id}` },
+        ],
+      },
     },
   ];
 }
@@ -112,7 +139,7 @@ export default function Item({ loaderData }: Route.ComponentProps) {
       <main>
         <PageShell width="wide" className="pb-32 pt-8">
           <ButtonLink
-            to={asset.category ? `/?cat=${asset.category.slug}` : "/"}
+            to={asset.category ? `/catalogue?cat=${asset.category.slug}` : "/catalogue"}
             variant="plain"
             size="sm"
             className="px-0"

@@ -1,0 +1,9 @@
+# /calendar con parametri è una settimana dopo l'altra, senza fine.
+# Le pagine private non stanno qui apposta: hanno `noindex`, che un motore
+# può leggere solo se gli si lascia aprire la pagina.
+User-agent: *
+Disallow: /api/
+Disallow: /cal/
+Disallow: /calendar?
+
+Sitemap: https://fabula.bz/sitemap.xml

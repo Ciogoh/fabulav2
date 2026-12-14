@@ -1,7 +1,7 @@
 import type { Route } from "./+types/info";
 import { PageShell, PageTitle } from "~/components/page";
 import { Partners } from "~/components/partners";
-import { pageTitle } from "~/i18n/meta";
+import { metaText, pageTitle, seoMeta } from "~/i18n/meta";
 import { useT } from "~/i18n/use-t";
 import { SOURCE_CODE_URL } from "~/lib/links";
 
@@ -9,7 +9,10 @@ const link = "underline transition-colors hover:text-muted";
 const people = ["Dario Vedova", "Lorenzo Del Forno", "Aurora Zampedri", "Gioele Maines"];
 
 export function meta({ matches }: Route.MetaArgs) {
-  return [{ title: pageTitle(matches, "info.title") }];
+  return seoMeta(matches, {
+    title: pageTitle(matches, "info.title"),
+    description: metaText(matches, "seo.info.description"),
+  });
 }
 
 export default function InfoRoute() {
