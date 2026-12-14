@@ -7,7 +7,7 @@ L'esito locale non comprende una distribuzione in produzione.
 
 **Data:** 8 ottobre 2026 · **Stato:** pianificato, da sviluppare.
 
-Questo piano sviluppa [P2P_MARKETPLACE_PLAN.md](../../P2P_MARKETPLACE_PLAN.md) e segue [CLAUDE.md](../../CLAUDE.md). Le decisioni qui sotto costituiscono la proposta operativa per la prima versione: percorsi, permessi, dati, interfaccia, ordine di sviluppo e criteri di completamento. La verifica iniziale riguarda il codice e lo stato delle migrazioni locali; non certifica il funzionamento delle parti P2P già abbozzate.
+Questo piano sviluppa il documento iniziale sul marketplace P2P (poi rimosso dal repo) e segue [CLAUDE.md](../../CLAUDE.md). Le decisioni qui sotto costituiscono la proposta operativa per la prima versione: percorsi, permessi, dati, interfaccia, ordine di sviluppo e criteri di completamento. La verifica iniziale riguarda il codice e lo stato delle migrazioni locali; non certifica il funzionamento delle parti P2P già abbozzate.
 
 ## 1. Il risultato da ottenere
 
