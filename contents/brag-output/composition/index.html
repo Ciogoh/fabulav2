@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #edeff2;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #edeff2;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #scene1 { z-index: 1; }
+      #scene2 { z-index: 2; opacity: 0; }
+      #scene3 { z-index: 3; opacity: 0; }
+      #scene4 { z-index: 4; opacity: 0; }
+
+      /* ---------- persistent background layer ---------- */
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+      #bg-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.03;
+        background-image:
+          repeating-linear-gradient(to right, rgba(22, 32, 46, 0.5) 0 1px, transparent 1px 96px),
+          repeating-linear-gradient(to bottom, rgba(22, 32, 46, 0.5) 0 1px, transparent 1px 96px);
+      }
+      #bg-ghost {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2400px;
+        text-align: center;
+        transform: translate(-50%, -50%);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-weight: 600;
+        font-size: 340px;
+        letter-spacing: 0.02em;
+        color: #16202e;
+        opacity: 0.025;
+        white-space: nowrap;
+      }
+
+      /* ---------- shared card / badge tokens ---------- */
+      .eyebrow {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #586273;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0.85;
+        transform-origin: center;
+        background: radial-gradient(circle, rgba(46, 78, 168, 0.14) 0%, rgba(46, 78, 168, 0) 70%);
+      }
+
+      /* ---------- scene 1 : catalogue cards ---------- */
+      .s1-card {
+        position: absolute;
+        top: 280px;
+        width: 420px;
+        height: 520px;
+        background: #ffffff;
+        border: 1px solid #d3d9e2;
+        border-radius: 12px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .s1-photo {
+        height: 246px;
+        border-radius: 8px;
+        background: #e4e7ec;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .s1-name {
+        font-size: 26px;
+        font-weight: 600;
+        color: #16202e;
+        margin-top: 8px;
+      }
+      .s1-badge {
+        position: relative;
+        width: 158px;
+        height: 34px;
+        border-radius: 17px;
+        margin-top: auto;
+        background: #15704b;
+      }
+      .s1-badge-state {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+      .s1-badge.idle {
+        background: transparent;
+        border: 1px solid #4d5666;
+      }
+      .s1-badge.idle .s1-badge-state { color: #4d5666; }
+
+      /* ---------- scene 2 : scan + handover ---------- */
+      #s2-scan {
+        position: absolute;
+        left: 680px;
+        top: 260px;
+        width: 560px;
+        height: 560px;
+      }
+      #s2-viewfinder {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #e4e7ec;
+        border: 1px solid #d3d9e2;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #s2-focus {
+        position: relative;
+        width: 360px;
+        height: 360px;
+      }
+      #s2-qr {
+        position: absolute;
+        left: 70px;
+        top: 70px;
+        width: 220px;
+        height: 220px;
+        background: #ffffff;
+        border-radius: 6px;
+      }
+      .s2-bracket {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        border-color: #97a2b2;
+        transform-origin: center;
+      }
+      #s2-b-tl { top: -3px; left: -3px; border-top: 3px solid; border-left: 3px solid; }
+      #s2-b-tr { top: -3px; right: -3px; border-top: 3px solid; border-right: 3px solid; }
+      #s2-b-bl { bottom: -3px; left: -3px; border-bottom: 3px solid; border-left: 3px solid; }
+      #s2-b-br { bottom: -3px; right: -3px; border-bottom: 3px solid; border-right: 3px solid; }
+      #s2-scanline {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 360px;
+        height: 3px;
+        background: #2e4ea8;
+        box-shadow: 0 0 14px rgba(46, 78, 168, 0.55);
+        opacity: 0.85;
+      }
+      #s2-caption {
+        position: absolute;
+        left: 0;
+        top: 860px;
+        width: 1920px;
+        text-align: center;
+        font-size: 30px;
+        color: #16202e;
+        opacity: 0;
+      }
+      #s2-result {
+        position: absolute;
+        left: 580px;
+        top: 330px;
+        width: 760px;
+        height: 420px;
+        background: #ffffff;
+        border: 1px solid #d3d9e2;
+        border-radius: 14px;
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+      }
+      #s2-row1 { margin-bottom: 22px; }
+      #s2-row2 {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      #s2-row2 .name { font-size: 26px; font-weight: 600; color: #16202e; }
+      #s2-row2 .dates { font-size: 17px; color: #586273; }
+      #s2-stamp {
+        margin-top: auto;
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        font-size: 46px;
+        font-weight: 700;
+      }
+      #s2-stamp-a { color: #2e4ea8; }
+      #s2-stamp-b { color: #16202e; }
+
+      /* ---------- scene 3 : skin toggle ---------- */
+      #s3-card {
+        position: absolute;
+        left: 580px;
+        top: 330px;
+        width: 760px;
+        height: 420px;
+        background: #ffffff;
+        border: 1px solid #d3d9e2;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      #s3-chrome {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: #e00069;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        padding: 0 44px;
+        color: #ffffff;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      #s3-content {
+        position: absolute;
+        left: 44px;
+        right: 44px;
+        top: 96px;
+        bottom: 32px;
+        display: flex;
+        flex-direction: column;
+      }
+      #s3-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      #s3-name { font-size: 26px; font-weight: 600; color: #16202e; }
+      #s3-dates { font-size: 17px; color: #586273; }
+      #s3-bottom {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #s3-toggle-group { display: flex; align-items: center; gap: 12px; }
+      #s3-toggle-label {
+        position: relative;
+        width: 76px;
+        height: 20px;
+      }
+      .s3-toggle-state {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      #s3-label-classic { color: #586273; opacity: 1; }
+      #s3-label-riso { color: #c4005e; opacity: 0; }
+      #s3-track {
+        position: relative;
+        width: 64px;
+        height: 32px;
+        border-radius: 16px;
+        background: #e4e7ec;
+      }
+      #s3-knob {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(22, 32, 46, 0.3);
+      }
+      #s3-btn {
+        padding: 14px 30px;
+        border-radius: 10px;
+        background: #2e4ea8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #s3-btn-label { font-size: 16px; font-weight: 600; color: #ffffff; }
+
+      /* ---------- scene 4 : outro ---------- */
+      #s4-logo {
+        position: absolute;
+        left: 740px;
+        top: 444px;
+        width: 440px;
+        height: 114px;
+      }
+      #s4-caption {
+        position: absolute;
+        left: 0;
+        top: 594px;
+        width: 1920px;
+        text-align: center;
+        font-size: 32px;
+        color: #16202e;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="fabula" data-width="1920" data-height="1080" data-duration="20">
+      <div id="bg">
+        <div id="bg-grid"></div>
+        <div id="bg-ghost">MATERIAL MATTERS</div>
+      </div>
+
+      <!-- ============ SCENE 1 — the catalogue, live ============ -->
+      <div id="scene1" class="scene">
+        <div class="glow" id="s1-glow" style="width:640px;height:640px;left:640px;top:220px;"></div>
+
+        <div class="s1-card" id="s1-card1" style="left:270px;">
+          <div class="s1-photo">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="24" width="52" height="30" rx="4" stroke="#97a2b2" stroke-width="3"/>
+              <circle cx="36" cy="39" r="10" stroke="#97a2b2" stroke-width="3"/>
+              <circle cx="54" cy="30" r="3" fill="#97a2b2"/>
+            </svg>
+          </div>
+          <div class="eyebrow">AV</div>
+          <div class="s1-name">Proiettore</div>
+          <div class="s1-badge" id="s1-badge1">
+            <div class="s1-badge-state"><span>●</span><span>Libero</span></div>
+          </div>
+        </div>
+
+        <div class="s1-card" id="s1-card2" style="left:750px;">
+          <div class="s1-photo">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="30" width="34" height="16" rx="3" stroke="#97a2b2" stroke-width="3"/>
+              <rect x="48" y="34" width="14" height="8" rx="2" stroke="#97a2b2" stroke-width="3"/>
+              <line x1="30" y1="46" x2="26" y2="58" stroke="#97a2b2" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="eyebrow">Elettroutensili</div>
+          <div class="s1-name">Trapano a batteria</div>
+          <div class="s1-badge" id="s1-badge2">
+            <div class="s1-badge-state st-a" data-layout-allow-overlap><span>●</span><span>Libero</span></div>
+            <div class="s1-badge-state st-b" data-layout-allow-overlap style="position:absolute;inset:0;opacity:0;"><span>▪</span><span>In uso</span></div>
+          </div>
+        </div>
+
+        <div class="s1-card" id="s1-card3" style="left:1230px;">
+          <div class="s1-photo">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="26" width="52" height="6" rx="2" stroke="#97a2b2" stroke-width="3"/>
+              <line x1="16" y1="32" x2="16" y2="54" stroke="#97a2b2" stroke-width="3" stroke-linecap="round"/>
+              <line x1="56" y1="32" x2="56" y2="54" stroke="#97a2b2" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="eyebrow">Arredo</div>
+          <div class="s1-name">Tavolo pieghevole</div>
+          <div class="s1-badge idle" id="s1-badge3">
+            <div class="s1-badge-state"><span>◇</span><span>Non prestabile</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SCENE 2 — scan the tag ============ -->
+      <div id="scene2" class="scene">
+        <div id="s2-scan">
+          <div id="s2-viewfinder">
+            <div id="s2-focus">
+              <div id="s2-qr">
+                <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" fill="#16202e">
+                  <rect x="14" y="14" width="50" height="50"/><rect x="26" y="26" width="26" height="26" fill="#ffffff"/><rect x="34" y="34" width="10" height="10"/>
+                  <rect x="156" y="14" width="50" height="50"/><rect x="168" y="26" width="26" height="26" fill="#ffffff"/><rect x="176" y="34" width="10" height="10"/>
+                  <rect x="14" y="156" width="50" height="50"/><rect x="26" y="168" width="26" height="26" fill="#ffffff"/><rect x="34" y="176" width="10" height="10"/>
+                  <rect x="86" y="20" width="12" height="12"/><rect x="110" y="20" width="12" height="12"/><rect x="86" y="44" width="12" height="12"/>
+                  <rect x="134" y="86" width="12" height="12"/><rect x="158" y="86" width="12" height="12"/><rect x="86" y="86" width="12" height="12"/>
+                  <rect x="86" y="110" width="12" height="12"/><rect x="110" y="110" width="12" height="12"/><rect x="134" y="110" width="12" height="12"/>
+                  <rect x="182" y="110" width="12" height="12"/><rect x="86" y="134" width="12" height="12"/><rect x="110" y="158" width="12" height="12"/>
+                  <rect x="134" y="182" width="12" height="12"/><rect x="158" y="158" width="12" height="12"/><rect x="182" y="182" width="12" height="12"/>
+                </svg>
+              </div>
+              <div class="s2-bracket" id="s2-b-tl"></div>
+              <div class="s2-bracket" id="s2-b-tr"></div>
+              <div class="s2-bracket" id="s2-b-bl"></div>
+              <div class="s2-bracket" id="s2-b-br"></div>
+              <div id="s2-scanline"></div>
+            </div>
+          </div>
+        </div>
+        <div id="s2-caption">Inquadra l'adesivo.</div>
+
+        <div id="s2-result">
+          <div id="s2-row1" class="eyebrow">Richiesta</div>
+          <div id="s2-row2">
+            <span class="name">Trapano a batteria</span>
+            <span class="dates">20&ndash;22 set</span>
+          </div>
+          <div id="s2-stamp">
+            <span id="s2-stamp-a">Approvata</span>
+            <span id="s2-stamp-b">&middot; Ritirata</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SCENE 3 — two looks, one toggle ============ -->
+      <div id="scene3" class="scene">
+        <div id="s3-card">
+          <div id="s3-chrome">Fabula &middot; Richiesta</div>
+          <div id="s3-content">
+            <div id="s3-row">
+              <span id="s3-name">Trapano a batteria</span>
+              <span id="s3-dates">20&ndash;22 set</span>
+            </div>
+            <div id="s3-bottom">
+              <div id="s3-toggle-group">
+                <div id="s3-toggle-label">
+                  <div class="s3-toggle-state" id="s3-label-classic">classic</div>
+                  <div class="s3-toggle-state" id="s3-label-riso">riso</div>
+                </div>
+                <div id="s3-track"><div id="s3-knob"></div></div>
+              </div>
+              <div id="s3-btn"><span id="s3-btn-label">Richiedi</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SCENE 4 — outro ============ -->
+      <div id="scene4" class="scene">
+        <div class="glow" id="s4-glow" style="width:900px;height:900px;left:510px;top:90px;"></div>
+        <svg id="s4-logo" viewBox="0 0 728.91 188.98" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fabula" fill="#ffac00">
+          <polygon points="161.98 27 161.98 54 80.99 54 80.99 80.99 134.98 80.99 134.98 107.99 80.99 107.99 80.99 161.99 0 161.99 0 107.99 26.99 107.99 26.99 134.99 53.99 134.99 53.99 54 26.99 54 26.99 27" />
+          <path d="M161.98,54v53.99h-27v27h-27v26.99h54v-26.99h53.99v26.99h-27v27h54V54h-80.99ZM215.97,107.99h-27v-27h27v27Z" />
+          <path d="M350.95,107.99v-53.99h-53.99v-27h-27V0h-26.99v54h26.99v134.98h107.99v-80.99h-27ZM296.96,80.99h27v27h-27v-27ZM350.95,161.98h-53.99v-26.99h53.99v26.99Z" />
+          <polygon points="512.93 27 512.93 54 485.94 54 485.94 161.98 404.95 161.98 404.95 54 350.95 54 350.95 27 431.94 27 431.94 134.99 458.94 134.99 458.94 27 512.93 27" />
+          <polygon points="620.92 161.98 620.92 188.98 512.93 188.98 512.93 54 539.93 54 539.93 161.98 620.92 161.98" />
+          <path d="M701.91,107.99V27h-80.99v53.99h-27v27h-26.99v27h53.99v-27h53.99v27h27v26.99h27v-53.99h-27ZM647.92,80.99v-26.99h26.99v26.99h-26.99Z" />
+        </svg>
+        <div id="s4-caption">Il prestito degli oggetti di Material Matters.</div>
+      </div>
+
+      <!-- ============ AUDIO ============ -->
+      <audio id="music" data-start="0" data-duration="20" data-media-start="0" data-track-index="10" data-volume="0.22"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.22},{&quot;t&quot;:6.7,&quot;v&quot;:0.22},{&quot;t&quot;:6.9,&quot;v&quot;:0.30},{&quot;t&quot;:8.5,&quot;v&quot;:0.26},{&quot;t&quot;:10.5,&quot;v&quot;:0.26},{&quot;t&quot;:13.11,&quot;v&quot;:0.24},{&quot;t&quot;:17.5,&quot;v&quot;:0.22},{&quot;t&quot;:18.5,&quot;v&quot;:0.12},{&quot;t&quot;:20,&quot;v&quot;:0}]}]}"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+
+      <audio id="sfx-click" data-start="6.00" data-duration="0.05" data-media-start="0" data-track-index="11" data-volume="0.70"
+        src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-stamp" data-start="6.90" data-duration="0.19" data-media-start="0" data-track-index="12" data-volume="0.60"
+        src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-switch" data-start="10.50" data-duration="0.62" data-media-start="0" data-track-index="13" data-volume="0.55"
+        src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-bell" data-start="13.85" data-duration="0.13" data-media-start="0" data-track-index="14" data-volume="0.45"
+        src="assets/sfx/interface/bong_001.ogg"></audio>
+    </div>
+
+    <script>
+      (function () {
+        function build(audioData) {
+          var tl = gsap.timeline({ paused: true });
+
+          /* ---------- ambient background (persistent, whole duration) ---------- */
+          tl.to("#bg-grid", { opacity: 0.05, duration: 5, ease: "sine.inOut" }, 0);
+          tl.to("#bg-grid", { opacity: 0.03, duration: 5, ease: "sine.inOut" }, 5);
+          tl.to("#bg-grid", { opacity: 0.05, duration: 5, ease: "sine.inOut" }, 10);
+          tl.to("#bg-grid", { opacity: 0.03, duration: 5, ease: "sine.inOut" }, 15);
+          tl.fromTo("#bg-ghost", { x: -20 }, { x: 20, duration: 20, ease: "none" }, 0);
+
+          /* ================= SCENE 1 — the catalogue, live ================= */
+          tl.fromTo("#s1-card1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.0);
+          tl.fromTo("#s1-card2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.08);
+          tl.fromTo("#s1-card3", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.16);
+
+          // the live status morph — the hook. Green settles, then flips to red.
+          tl.to("#s1-badge2", { backgroundColor: "#a9383a", duration: 0.6, ease: "power1.inOut" }, 1.0);
+          tl.to("#s1-badge2 .st-a", { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 1.05);
+          tl.to("#s1-badge2 .st-b", { opacity: 1, duration: 0.5, ease: "power1.inOut" }, 1.05);
+
+          /* ---- transition S1 -> S2 (calm blur crossfade) ---- */
+          var T1 = 4.4;
+          tl.to("#scene1", { filter: "blur(16px)", scale: 1.02, opacity: 0, duration: 0.6, ease: "power2.inOut" }, T1);
+          tl.fromTo("#scene2",
+            { filter: "blur(16px)", scale: 0.98, opacity: 0 },
+            { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, T1 + 0.1);
+
+          /* ================= SCENE 2 — scan the tag ================= */
+          tl.fromTo("#s2-scan", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 4.5);
+          tl.fromTo("#s2-caption", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 4.8);
+          tl.fromTo("#s2-scanline", { y: 0 }, { y: 357, duration: 1.1, ease: "sine.inOut" }, 4.9);
+
+          // lock-on
+          tl.to("#s2-b-tl, #s2-b-tr, #s2-b-bl, #s2-b-br",
+            { borderColor: "#2e4ea8", scale: 1.1, duration: 0.2, ease: "power2.out" }, 6.0);
+          tl.to("#s2-b-tl, #s2-b-tr, #s2-b-bl, #s2-b-br",
+            { scale: 1.0, duration: 0.15, ease: "power2.in" }, 6.2);
+          tl.to("#s2-scanline", { opacity: 0, duration: 0.2, ease: "power1.out" }, 6.0);
+
+          // internal crossfade: scan group -> result card
+          tl.to("#s2-scan, #s2-caption",
+            { filter: "blur(14px)", scale: 1.02, opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.3);
+          tl.fromTo("#s2-result",
+            { filter: "blur(14px)", scale: 0.98, opacity: 0 },
+            { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 6.4);
+          tl.fromTo("#s2-row1", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 6.45);
+          tl.fromTo("#s2-row2", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 6.55);
+          tl.fromTo("#s2-stamp-a", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 6.9);
+          tl.fromTo("#s2-stamp-b", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 7.15);
+
+          /* ---- transition S2 -> S3 (calm blur crossfade) — beat-locked: 8.74s ---- */
+          var T2 = 8.74;
+          tl.to("#scene2", { filter: "blur(16px)", scale: 1.02, opacity: 0, duration: 0.6, ease: "power2.inOut" }, T2);
+          tl.fromTo("#scene3",
+            { filter: "blur(16px)", scale: 0.98, opacity: 0 },
+            { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, T2 + 0.1);
+
+          /* ================= SCENE 3 — two looks, one toggle ================= */
+          tl.fromTo("#s3-card", { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 8.84);
+          tl.fromTo("#s3-toggle-group", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 8.84);
+          tl.fromTo("#s3-btn", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 8.84);
+          tl.fromTo("#s3-row", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 8.84);
+
+          // simulated click + full re-skin flip — beat-locked: 13.11s boundary approach
+          tl.to("#s3-knob", { x: 30, duration: 0.15, ease: "power2.inOut" }, 10.5);
+          tl.to("#s3-track", { backgroundColor: "#31261a", duration: 0.35, ease: "power2.inOut" }, 10.5);
+          tl.to("#s3-label-classic", { opacity: 0, duration: 0.2, ease: "power1.inOut" }, 10.5);
+          tl.to("#s3-label-riso", { opacity: 1, duration: 0.2, ease: "power1.inOut" }, 10.5);
+          tl.to("#s3-chrome", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 10.5);
+          tl.to("#s3-card", { borderColor: "#2b0016", duration: 0.35, ease: "power2.inOut" }, 10.5);
+          tl.to("#s3-name", { color: "#2b0016", duration: 0.35, ease: "power2.inOut" }, 10.5);
+          tl.to("#s3-dates", { color: "#7a5c68", duration: 0.35, ease: "power2.inOut" }, 10.5);
+          tl.to("#s3-btn", { backgroundColor: "#c4005e", duration: 0.35, ease: "power2.inOut" }, 10.5);
+          tl.set("#s3-btn-label", { fontFamily: "IBM Plex Mono, ui-monospace, monospace", textTransform: "uppercase", letterSpacing: "0.08em" }, 10.7);
+
+          /* ---- transition S3 -> S4 (calm blur crossfade) — beat-locked: 13.11s ---- */
+          var T3 = 13.11;
+          tl.to("#scene3", { filter: "blur(18px)", scale: 1.02, opacity: 0, duration: 0.7, ease: "power2.inOut" }, T3);
+          tl.fromTo("#scene4",
+            { filter: "blur(18px)", scale: 0.98, opacity: 0 },
+            { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.7, ease: "power2.inOut" }, T3 + 0.1);
+
+          /* ================= SCENE 4 — outro ================= */
+          tl.fromTo("#s4-logo", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 13.3);
+          tl.fromTo("#s4-caption", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 14.3);
+
+          /* ---------- subtle audio-reactive glow (RMS -> opacity/scale) ---------- */
+          if (audioData && audioData.frames && audioData.frames.length) {
+            var frames = audioData.frames;
+            for (var f = 0; f < frames.length; f++) {
+              (function (frame) {
+                tl.call(
+                  function () {
+                    var rms = frame.rms || 0;
+                    gsap.set("#s1-glow, #s4-glow", {
+                      opacity: 0.65 + rms * 0.35,
+                      scale: 1.0 + rms * 0.05,
+                    });
+                  },
+                  [],
+                  frame.time
+                );
+              })(frames[f]);
+            }
+          }
+
+          window.__timelines["fabula"] = tl;
+          tl.seek(0);
+        }
+
+        fetch("assets/music/audio-data-20s.json")
+          .then(function (r) { return r.json(); })
+          .then(function (data) { build(data); })
+          .catch(function () { build(null); });
+      })();
+    </script>
+  </body>
+</html>

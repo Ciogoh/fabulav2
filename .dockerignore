@@ -60,3 +60,6 @@ CLAUDE.md
 Dockerfile
 docker-compose.yml
 scripts
+
+# Materiale promozionale: non serve all'immagine.
+contents

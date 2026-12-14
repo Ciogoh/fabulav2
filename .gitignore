@@ -33,3 +33,6 @@ graphify-out/*
 .claude/skills/*
 !.claude/skills/add-i18n-key/
 !.claude/skills/prisma-migration/
+
+# Brani musicali di terzi: restano in locale, la repo è pubblica.
+contents/**/*.mp3
