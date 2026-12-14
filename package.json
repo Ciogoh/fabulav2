@@ -2,6 +2,7 @@
   "name": "fabula",
   "version": "0.14.1",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20"

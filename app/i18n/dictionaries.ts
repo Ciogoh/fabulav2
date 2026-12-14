@@ -149,6 +149,10 @@ const en = {
   "info.title": "Info",
   "info.creditPrefix": "Fabula is a project by the FABULA COLLECTIVE:",
   "info.instagram": "Instagram (MaMa)",
+  "footer.sourceCode": "Source code",
+  "info.openSourceTitle": "Free and open source",
+  "info.openSourceBody": "Fabula's code is free and open source: anyone can read it, reuse it and suggest improvements.",
+  "info.openSourceLink": "View the code on GitHub",
 
   "nav.catalogue": "Catalogue",
   "nav.myRequests": "My requests",
@@ -809,6 +813,10 @@ const it: Dictionary = {
   "info.title": "Info",
   "info.creditPrefix": "Fabula è un progetto del FABULA COLLECTIVE, composto da",
   "info.instagram": "Instagram (MaMa)",
+  "footer.sourceCode": "Codice sorgente",
+  "info.openSourceTitle": "Libero e open source",
+  "info.openSourceBody": "Il codice di Fabula è libero e open source: chiunque può leggerlo, riutilizzarlo e proporre miglioramenti.",
+  "info.openSourceLink": "Guarda il codice su GitHub",
 
   "nav.catalogue": "Catalogo",
   "nav.myRequests": "Le mie richieste",
@@ -1454,6 +1462,10 @@ const de: Dictionary = {
   "info.title": "Info",
   "info.creditPrefix": "Fabula ist ein Projekt des FABULA COLLECTIVE:",
   "info.instagram": "Instagram (MaMa)",
+  "footer.sourceCode": "Quellcode",
+  "info.openSourceTitle": "Frei und Open Source",
+  "info.openSourceBody": "Der Code von Fabula ist frei und Open Source: Jede Person kann ihn lesen, wiederverwenden und Verbesserungen vorschlagen.",
+  "info.openSourceLink": "Code auf GitHub ansehen",
 
   "nav.catalogue": "Katalog",
   "nav.myRequests": "Meine Anfragen",

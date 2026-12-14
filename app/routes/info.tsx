@@ -3,6 +3,7 @@ import { PageShell, PageTitle } from "~/components/page";
 import { Partners } from "~/components/partners";
 import { pageTitle } from "~/i18n/meta";
 import { useT } from "~/i18n/use-t";
+import { SOURCE_CODE_URL } from "~/lib/links";
 
 const link = "underline transition-colors hover:text-muted";
 const people = ["Dario Vedova", "Lorenzo Del Forno", "Aurora Zampedri", "Gioele Maines"];
@@ -46,6 +47,16 @@ export default function InfoRoute() {
               <li key={name}>{name}</li>
             ))}
           </ul>
+        </section>
+
+        <section className="mt-8 space-y-3 border-t border-rule pt-6 text-sm leading-relaxed text-ink">
+          <h2 className="font-serif text-xl font-semibold">{t("info.openSourceTitle")}</h2>
+          <p>{t("info.openSourceBody")}</p>
+          <p>
+            <a href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              {t("info.openSourceLink")}
+            </a>
+          </p>
         </section>
 
         <section className="mt-8 space-y-3 border-t border-rule pt-6" aria-labelledby="partners-title">

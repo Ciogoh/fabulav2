@@ -24,6 +24,7 @@
 import { Link } from "react-router";
 import { useT } from "~/i18n/use-t";
 import { LEGAL_CONTACT_EMAIL } from "~/lib/legal";
+import { SOURCE_CODE_URL } from "~/lib/links";
 import { BUILD_NUMBER } from "~/lib/version";
 
 export function SiteFooter() {
@@ -48,6 +49,14 @@ export function SiteFooter() {
           <Link to="/legal" className="underline transition-colors hover:text-ink">
             {t("legal.nav.legal")}
           </Link>
+          <a
+            href={SOURCE_CODE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline transition-colors hover:text-ink"
+          >
+            {t("footer.sourceCode")}
+          </a>
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="underline transition-colors hover:text-ink">
             {LEGAL_CONTACT_EMAIL}
           </a>
