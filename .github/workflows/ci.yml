@@ -1,0 +1,116 @@
+# CI di Fabula: gira su ogni pull request e su ogni push a `main`.
+#
+# Due lavori indipendenti, perché rispondono a due domande diverse:
+#
+#   check     — «il codice è sano?»: tipi, traduzioni mancanti, test, build.
+#   database  — «lo schema e le migrazioni combaciano?»: le migrazioni si
+#               applicano da zero, non c'è scollamento fra `schema.prisma` e
+#               la cartella `migrations/` (la trappola che `migrate status`
+#               non vede, vedi CLAUDE.md), e il seed gira su un database vuoto.
+#
+# Per far bloccare una PR che non passa: Settings → Branches → regola su
+# `main` → «Require status checks» → `check` e `database`. Senza quella
+# regola il workflow segnala il rosso ma non impedisce il merge.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Un push nuovo sulla stessa PR rende inutile il giro ancora in corso.
+# Su `main` invece non si annulla mai: ogni merge deve finire il suo controllo.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+env:
+  # Stessa versione del Dockerfile (`node:24-alpine`): provare su un Node
+  # diverso da quello di produzione vorrebbe dire non provare niente.
+  NODE_VERSION: "24"
+  # Valore finto: il client Prisma si genera senza collegarsi a nessun
+  # database, ma `prisma.config.ts` e `db.server.ts` rifiutano di partire se
+  # manca. Il lavoro `database` ne usa uno vero.
+  DATABASE_URL: "postgresql://fabula:ci@localhost:5432/fabula"
+  SESSION_SECRET: "ci-solo-per-i-test-non-e-un-segreto-0123456789"
+  APP_URL: "http://localhost:5173"
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Come nel Dockerfile: pnpm arriva da corepack, nessuna azione in più.
+      - run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      # `--frozen-lockfile`: se `package.json` e lockfile non combaciano la CI
+      # deve fallire, non risolvere da sola un albero diverso da quello provato.
+      - run: pnpm install --frozen-lockfile
+
+      # `typecheck` è `react-router typegen && tsc` e include il controllo
+      # delle chiavi di traduzione mancanti in it/de. Ha bisogno del client
+      # Prisma generato, che non è nel repo.
+      - run: pnpm exec prisma generate
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      # Le rotte importano moduli `.server.ts` che il typecheck non esegue:
+      # la build è la prima prova che il pacchetto si costruisce davvero.
+      - run: pnpm build
+
+  database:
+    name: database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: fabula
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: fabula
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fabula"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prisma generate
+
+      # Le migrazioni da zero, nell'ordine in cui le applicherebbe l'avvio del
+      # container in produzione (`docker-entrypoint.sh`).
+      - run: pnpm exec prisma migrate deploy
+
+      # Fallisce se `schema.prisma` ha un campo senza la sua migrazione:
+      # «This is an empty migration» è l'unica risposta accettabile.
+      - name: schema e migrazioni combaciano
+        run: |
+          pnpm exec prisma migrate diff \
+            --from-config-datasource \
+            --to-schema prisma/schema.prisma \
+            --exit-code
+
+      # Il seed contiene prestiti con scadenze vere: gira su un database
+      # usa e getta, senza chiave Resend, quindi non spedisce niente a nessuno.
+      - run: pnpm exec prisma db seed
