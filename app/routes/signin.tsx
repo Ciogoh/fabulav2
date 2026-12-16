@@ -371,10 +371,6 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
           {t("signin.legalPrefix")}{" "}
           <Link to="/privacy" className="underline hover:text-ink">
             {t("legal.nav.privacy")}
-          </Link>
-          ,{" "}
-          <Link to="/cookies" className="underline hover:text-ink">
-            {t("legal.nav.cookies")}
           </Link>{" "}
           {t("signin.legalAnd")}{" "}
           <Link to="/terms" className="underline hover:text-ink">

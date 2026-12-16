@@ -11,7 +11,6 @@ const INDEXABLE = [
   "/calendar",
   "/info",
   "/privacy",
-  "/cookies",
   "/terms",
   "/legal",
 ];

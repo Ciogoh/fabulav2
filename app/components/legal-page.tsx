@@ -7,9 +7,8 @@ import {
   type LegalKind,
 } from "~/lib/legal";
 
-const LEGAL_NAV: readonly { kind: LegalKind; to: string; key: "legal.nav.privacy" | "legal.nav.cookies" | "legal.nav.terms" | "legal.nav.legal" }[] = [
+const LEGAL_NAV: readonly { kind: LegalKind; to: string; key: "legal.nav.privacy" | "legal.nav.terms" | "legal.nav.legal" }[] = [
   { kind: "privacy", to: "/privacy", key: "legal.nav.privacy" },
-  { kind: "cookies", to: "/cookies", key: "legal.nav.cookies" },
   { kind: "terms", to: "/terms", key: "legal.nav.terms" },
   { kind: "legal", to: "/legal", key: "legal.nav.legal" },
 ];
@@ -55,7 +54,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
 
         <div className="mt-8 space-y-8">
           {doc.sections.map((section) => (
-            <section key={section.heading} className="space-y-3 border-t border-rule pt-6">
+            <section key={section.heading} id={section.id} className="space-y-3 border-t border-rule pt-6">
               <h2 className="font-serif text-xl font-semibold text-ink">
                 {section.heading}
               </h2>

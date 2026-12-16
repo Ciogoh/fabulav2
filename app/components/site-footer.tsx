@@ -40,9 +40,6 @@ export function SiteFooter() {
           <Link to="/privacy" className="underline transition-colors hover:text-ink">
             {t("legal.nav.privacy")}
           </Link>
-          <Link to="/cookies" className="underline transition-colors hover:text-ink">
-            {t("legal.nav.cookies")}
-          </Link>
           <Link to="/terms" className="underline transition-colors hover:text-ink">
             {t("legal.nav.terms")}
           </Link>

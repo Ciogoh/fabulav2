@@ -1,11 +1,10 @@
-import type { Route } from "./+types/cookies";
-import { LegalPage } from "~/components/legal-page";
-import { pageTitle } from "~/i18n/meta";
+/**
+ * I cookie stanno ora dentro all'informativa privacy. L'indirizzo resta per
+ * segnalibri e collegamenti già in giro.
+ */
 
-export function meta({ matches }: Route.MetaArgs) {
-  return [{ title: pageTitle(matches, "legal.nav.cookies") }];
-}
+import { redirect } from "react-router";
 
-export default function CookiesRoute() {
-  return <LegalPage kind="cookies" />;
+export function loader() {
+  return redirect("/privacy#cookies", 301);
 }
